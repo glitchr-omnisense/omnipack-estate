@@ -25,7 +25,7 @@ while the site does not run the activity.
   (`AF-2026-0007`, the reference their transfer quotes), e-mailed, paid by transfer or recorded by
   hand (`Entity\OwnershipPayment`).
 - **The co-owner's statement** (`Model\OwnershipStatement`), for a month, a quarter or a year.
-- **The co-owner's space** (`/indivision`), and **the cloud folder** with omnibase/drive.
+- **The co-owner's space** (`/indivision`), and **the cloud folder** with omnipack/drive.
 
 ## The service
 
@@ -103,7 +103,7 @@ Why the organisation's book rather than one per indivision:
 
 ### Reconciliation
 
-The call's entry carries its reference as the piece: omnibase/ledger's `Matcher` finds a transfer
+The call's entry carries its reference as the piece: omnipack/ledger's `Matcher` finds a transfer
 quoting `AF-2026-0007` (0.99), or the co-owner by their IBAN, and `Reconciler::apply()` posts and
 letters it. `Ledger\OwnershipSettlement` listens to `BankLineReconciled` and records the payment on
 the call (`bank:<line>:<call>`), without posting it again - as `BankSettlement` does for rents.
@@ -122,7 +122,7 @@ From the co-owner's side, what the indivision owes them is positive:
   pay.
 
 It is built from estate's records - the same the books are posted from - so it holds with or
-without omnibase/ledger. The PDF is `@Estate/pdf/ownership_statement.html.twig`; the e-mail
+without omnipack/ledger. The PDF is `@Estate/pdf/ownership_statement.html.twig`; the e-mail
 `@Estate/email/ownership_statement.html.twig` attaches it. Periods are keys: `2026-10`, `2026-Q3`,
 `2026` (`Model\Period`, shared with the owners' statements).
 
@@ -136,9 +136,9 @@ shared (their files, `/indivision/facture/{id}`), their statements by month, qua
 `EstateVoter::OWNERSHIP_VIEW`: the management everything; a co-owner their ownership and its
 invoices, and of the calls only their own.
 
-## The cloud folder (optional: omnibase/drive)
+## The cloud folder (optional: omnipack/drive)
 
-estate does not require omnibase/drive. When it is installed, `Drive\OwnershipFolders` is a
+estate does not require omnipack/drive. When it is installed, `Drive\OwnershipFolders` is a
 service (config/services.php loads `src/Drive/` only then) and `Ownerships` takes it as optional:
 
 - `Indivisions/<name>`, the team's (`drive.default_audience`), with a « Factures » folder;

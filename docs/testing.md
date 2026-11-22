@@ -5,13 +5,13 @@ order: 60
 
 # Testing
 
-The package's suite is `tests/Controller/CrudRequiredFieldsTest.php`: on omnibase/admin's
+The package's suite is `tests/Controller/CrudRequiredFieldsTest.php`: on omnipack/admin's
 `CrudFieldsTestCase`, the back office's required fields against what each record needs. In
-omnisense/omnibase's harness, with this checkout and its omnibase/ledger sibling mounted:
+omnisense/omnibase's harness, with this checkout and its omnipack/ledger sibling mounted:
 
 ```bash
 docker run --rm --network none \
-    -v "$PWD":/srv/demo/vendor/omnibase/estate:ro -v "$PWD/../ledger":/srv/demo/vendor/omnibase/ledger:ro \
+    -v "$PWD":/srv/demo/vendor/omnipack/estate:ro -v "$PWD/../ledger":/srv/demo/vendor/omnipack/ledger:ro \
     omnisense/omnibase-harness test estate
 ```
 
@@ -43,7 +43,7 @@ tenant's name - taken out, refused -, works under way and their suggested state,
 when ticked, the networks' text and link, the images' sizes), the online payments, the webhook and the dashboard cards. In a site's container:
 
 ```bash
-docker exec -w /srv/app/vendor/omnibase/estate <site>-web-1 php /srv/app/vendor/bin/phpunit --do-not-cache-result
+docker exec -w /srv/app/vendor/omnipack/estate <site>-web-1 php /srv/app/vendor/bin/phpunit --do-not-cache-result
 ```
 
 An application tests the rest through its own pages and commands. The entities need no database: the in-memory example in

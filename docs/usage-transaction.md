@@ -72,7 +72,7 @@ $transactions->syncFolder($mandate);                 // Transactions/<number>, s
 
 Only the next step is taken (`advance()` says which one it expects); a step dated before the
 previous one is refused. Each step is a line of the sale's timeline with its note and document; with
-omnibase/drive the document lands in the mandate's folder too.
+omnipack/drive the document lands in the mandate's folder too.
 
 **The withdrawal period** (`Model\WithdrawalPeriod`, art. L271-1 of the Code de la construction et
 de l'habitation, the loi SRU's, ten days since the loi Macron): it runs from the day after the
@@ -144,7 +144,7 @@ vendeur », the fee on top of it when the buyer pays it.
 | The deposit the agency holds, at the compromis | BQ | 512x the escrow account | 467 the buyer | `estate:transaction:deposit:<sale id>`, piece = `VT-2026-0001` |
 | … paid to the notary at the acte, given back or forfeited at a cancellation | BQ | 467 the buyer | 512x the escrow account (467 lettered) | `estate:transaction:deposit:<sale id>:out` |
 
-Each posting carries its source: nothing is posted twice. Without omnibase/ledger, the sales,
+Each posting carries its source: nothing is posted twice. Without omnipack/ledger, the sales,
 their steps and their fees are kept all the same; nothing is posted.
 
 ## The spaces
@@ -164,9 +164,9 @@ their steps and their fees are kept all the same; nothing is posted.
   management everything; a seller their mandates and all that happens on them; a buyer their own
   offers and their sale - not the mandate's other offers nor its visits.
 
-## The cloud folder (optional: omnibase/drive)
+## The cloud folder (optional: omnipack/drive)
 
-When omnibase/drive is installed, `Drive\SaleFolders` is a service and `Transactions` takes it as
+When omnipack/drive is installed, `Drive\SaleFolders` is a service and `Transactions` takes it as
 optional:
 
 - `Transactions/<mandate number>`, the team's (`drive.default_audience`), made when the mandate is

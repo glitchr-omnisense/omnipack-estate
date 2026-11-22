@@ -1,19 +1,40 @@
 {
-    "name": "omnibase/estate",
+    "name": "omnipack/estate",
     "type": "symfony-bundle",
     "description": "Property management for omnibase: organisations, buildings and units, associates, leases and tenants, rent calls, receipts and online payment, contractors and work orders, invitations and a private space for each - posting to omnibase/ledger",
-    "keywords": ["symfony", "property-management", "real-estate", "rental", "lease", "tenant", "sci"],
+    "keywords": [
+        "symfony",
+        "property-management",
+        "real-estate",
+        "rental",
+        "lease",
+        "tenant",
+        "sci"
+    ],
     "license": "MIT",
-    "authors": [{"name": "Marco Meyer", "email": "marco.meyer@glitchr.io"}],
-    "autoload": {"psr-4": {"Base\\Estate\\": "./src"}},
-    "autoload-dev": {"psr-4": {"Tests\\Base\\Estate\\": "./tests"}},
+    "authors": [
+        {
+            "name": "Marco Meyer",
+            "email": "marco.meyer@glitchr.io"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Base\\Estate\\": "./src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\Base\\Estate\\": "./tests"
+        }
+    },
     "require": {
         "php": "^8.2",
         "doctrine/doctrine-bundle": "^2.10|^3.0",
         "doctrine/orm": "^2.15|^3.0",
         "omnibridge/symfony": "^3.0",
         "omnisense/omnibase": "^7.0",
-        "omnibase/admin": "^2.0",
+        "omnipack/admin": "^2.0",
         "symfony/config": "^7.0|^8.0",
         "symfony/dependency-injection": "^7.0|^8.0",
         "symfony/form": "^7.0|^8.0",
@@ -23,8 +44,8 @@
     },
     "require-dev": {
         "dompdf/dompdf": "^3.0",
-        "omnibase/drive": "^2.0",
-        "omnibase/ledger": "^2.0",
+        "omnipack/drive": "^2.0",
+        "omnipack/ledger": "^2.0",
         "omnibridge/doctrine": "^3.0|^4.0",
         "omnibridge/eloquent": "^2.0",
         "omnisense/omnisign": "^1.2",
@@ -35,16 +56,25 @@
         "twig/intl-extra": "^3.0",
         "twig/twig": "^3.0"
     },
+    "replace": {
+        "omnibase/estate": "self.version"
+    },
     "suggest": {
-        "omnibase/ledger": "Rent calls, payments and work invoices posted to the company's books; an agency's management and sale fees",
+        "omnipack/ledger": "Rent calls, payments and work invoices posted to the company's books; an agency's management and sale fees",
         "omnisense/omnitrade": "Rent paid online (omnitrade/stripe: card and SEPA debit)",
         "dompdf/dompdf": "Rent notices, receipts, co-owners' and owners' statements as PDF",
-        "omnibase/drive": "A shared ownership's cloud folder, shared with its co-owners; an owner's folder under management; a sale's folder, shared with its seller and buyer; a tenant's folder; each person's space for files shared on upload",
+        "omnipack/drive": "A shared ownership's cloud folder, shared with its co-owners; an owner's folder under management; a sale's folder, shared with its seller and buyer; a tenant's folder; each person's space for files shared on upload",
         "omnibank/files": "The owners' payouts as a SEPA credit transfer file (pain.001) for the bank",
         "omnisense/omnisign": "The lease, its inventory and the guarantors' deeds signed electronically (1.2 or later: the mention typed as a statement; with omnisign/docuseal or omnisign/yousign, and omnisense/omnibase's Signatures)",
         "omnistate/insee": "The IRL of a rent revision read from INSEE (with omnisense/omnistate's statistics), its source credited; without it the value is typed by hand"
     },
-    "config": {"sort-packages": true, "allow-plugins": {"omnibridge/composer": true, "php-http/discovery": true}},
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "omnibridge/composer": true,
+            "php-http/discovery": true
+        }
+    },
     "extra": {
         "branch-alias": {
             "dev-main": "2.x-dev"

@@ -146,9 +146,9 @@ otherwise), `mark` (a PNG or JPEG), `color` (the band's).
 
 ### Posting directly
 
-Not done here. omnibase/social publishes through omnipost a film or a single picture
+Not done here. omnipack/social publishes through omnipost a film or a single picture
 (`SocialPost`, `PostKind::IMAGE`), not a carousel, and needs a connected account (a Meta app, the
 account as a tester), Messenger's async transport and its own tables. Posting an entry would take:
-omnibase/social installed and configured in the site, a `SocialPost` made from the portrait pair
+omnipack/social installed and configured in the site, a `SocialPost` made from the portrait pair
 image and the caption (a carousel needs `SocialPost` to carry several pictures, omnipost's
 contract already has carousels), behind a setting. Until then the team downloads the zip.

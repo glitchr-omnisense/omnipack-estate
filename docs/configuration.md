@@ -120,10 +120,10 @@ has its screens, postings and space ([Shared ownership](usage-ownership.md)), ma
 
 `config/services.php` autowires and autoconfigures `src/` but `DependencyInjection/`, `Entity/`,
 `Enum/`, `Model/`, `Exception/`, `Controller/Admin/` and the bundle class, and leaves out
-`Service/Books.php`, `Ledger/` and `Command/BooksUnitsCommand.php` without omnibase/ledger (`Base\Ledger\Service\Posting`), and
+`Service/Books.php`, `Ledger/` and `Command/BooksUnitsCommand.php` without omnipack/ledger (`Base\Ledger\Service\Posting`), and
 `Service/CompanyRecords.php` and `Command/CompanyRefreshCommand.php` without omnisense/omnistate.
 `Controller/Client/` is tagged `controller.service_arguments`; `Controller/Admin/` too when
-omnibase/admin is installed. `Books` is an optional argument of `Payments`, `RentCalls` and
+omnipack/admin is installed. `Books` is an optional argument of `Payments`, `RentCalls` and
 `WorkOrders`; omnitrade's `Registry` of `OnlinePayments`. `Spaces` implements `ResetInterface`.
 The e-mails are `@Estate/email/<name>.html.twig`: `rent_call`, `rent_reminder`, `receipt`,
 `rent_revision`, `revisions_due`, `lease_signature`, `surety_signature`, `invitation`, `message`, `notice`, `document_added`, `work_reported`,

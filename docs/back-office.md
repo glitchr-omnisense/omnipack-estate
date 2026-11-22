@@ -5,7 +5,7 @@ order: 38
 
 # The back office
 
-Loaded when omnibase/admin is installed. The CRUDs extend `AbstractEstateCrudController`, which
+Loaded when omnipack/admin is installed. The CRUDs extend `AbstractEstateCrudController`, which
 opens creating, editing, deleting and the three saves to `ROLE_ADMIN` (not only the
 super-administrator); the action pages are `#[IsGranted('ROLE_ADMIN')]`. Labels are French.
 
@@ -106,7 +106,7 @@ answer throws omnistate's `UnavailableException` and nothing changes.
 
 ## Dashboard cards
 
-Palette cards of omnibase/admin (a superadmin adds them from "+ Ajouter un widget", a dashboard
+Palette cards of omnipack/admin (a superadmin adds them from "+ Ajouter un widget", a dashboard
 controller places them by name), in admin's dashboard card - the title above the white panel,
 tinted rows, legends and axes -, for every organisation together, titled by their keys in the
 `admin` domain (`estate_widget.*`), their words in the `estate` domain (`dashboard.*`). A compact

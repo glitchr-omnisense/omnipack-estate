@@ -33,7 +33,7 @@ the deposit's return within three months of the keys).
 ## VAT on rents
 
 No rule of tax law is coded: the landlord's option for VAT, its scope (the charges) and its rate
-are the team's and the book's (a code of omnibase/ledger). estate only applies the code the lease
+are the team's and the book's (a code of omnipack/ledger). estate only applies the code the lease
 names, when the book says it is liable.
 
 | Decision | Where | To confirm |

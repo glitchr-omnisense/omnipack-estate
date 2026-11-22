@@ -12,7 +12,7 @@ its unit or lease, with `onDelete: CASCADE`.
 
 | Entity | Table | Fields |
 |---|---|---|
-| `Organisation` | `estate_organisation` | `name` (not blank), `slug` (unique), `legalName`, `legalForm`, `siren`, `vatNumber`, `registryCheckedAt`, `foundedOn`, `address`, `postcode`, `city`, `email` (the management's address: e-mails to it, replies from tenants), `phone`, `iban`, `bookId` (its omnibase/ledger book, when it keeps one); `getFullAddress()` |
+| `Organisation` | `estate_organisation` | `name` (not blank), `slug` (unique), `legalName`, `legalForm`, `siren`, `vatNumber`, `registryCheckedAt`, `foundedOn`, `address`, `postcode`, `city`, `email` (the management's address: e-mails to it, replies from tenants), `phone`, `iban`, `bookId` (its omnipack/ledger book, when it keeps one); `getFullAddress()` |
 | `Member` | `estate_member`, unique on organisation and user | the management team: `name`, `email`, `title`, `user` |
 | `Associate` | `estate_associate` | `firstName`, `lastName`, `email`, `phone`, `shares`, `quality` (`MANAGER`, `ASSOCIATE`), `since`, `public`, `bio`, `portrait` (4 MB), `user` |
 | `Contractor` | `estate_contractor` | `company`, `contactName`, `trade`, `siret`, `email`, `phone`, `iban`, `user` |

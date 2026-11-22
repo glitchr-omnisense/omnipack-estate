@@ -1,12 +1,12 @@
-# omnibase/estate
+# omnipack/estate
 
 Property management for the sites built on [omnisense/omnibase](https://github.com/glitchr-omnisense/omnibase):
 the organisations that own or manage homes (an SCI, an agency), their buildings and units,
 associates, leases and tenants, rent calls, receipts and online payment, contractors and work
 orders, invitations, and a private space for each of those people - posting to
-[omnibase/ledger](https://github.com/glitchr-omnisense/omnibase-ledger) when the organisation
+[omnipack/ledger](https://github.com/glitchr-omnisense/omnipack-ledger) when the organisation
 keeps its books there. It is a Symfony bundle (`Base\Estate\EstateBundle`) on the core 3 or 4,
-with its back office on omnibase/admin. Its words on the pages and in the e-mails are French: it
+with its back office on omnipack/admin. Its words on the pages and in the e-mails are French: it
 was written for French residential lettings (the loi du 6 juillet 1989, the IRL revision, the
 quittance).
 
@@ -17,7 +17,7 @@ from what they are to the organisation, never from a role stored on the account.
 - **The management** (a `Member`, or any `ROLE_ADMIN`): the back office - every record, the
   rents to call and collect, the work orders to give, the applications, the messages.
 - **Associates** (`/associes`): the company's figures, its feed, its deadlines, its documents
-  and - with omnibase/ledger - its accounts and each one's share of the result.
+  and - with omnipack/ledger - its accounts and each one's share of the result.
 - **Tenants** (`/locataire`): their lease, its rents (paid online, notices and receipts to
   download, a certificate of rent up to date), documents, insurance, messages, the problems they
   report, the building's notices.

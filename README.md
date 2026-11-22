@@ -1,10 +1,10 @@
-# omnibase/estate
+# omnipack/estate
 
 Property management for the sites built on [omnisense/omnibase](https://github.com/glitchr-omnisense/omnibase):
 the organisations that own or manage homes (an SCI, an agency), their buildings and units,
 associates, leases and tenants, rent calls, receipts and online payment, contractors and work
 orders, invitations, and a private space for each of those people - posting to
-[omnibase/ledger](https://github.com/glitchr-omnisense/omnibase-ledger) when the organisation
+[omnipack/ledger](https://github.com/glitchr-omnisense/omnipack-ledger) when the organisation
 keeps its books there. With the `ownership` activity, shared ownerships (indivisions): co-owners'
 shares over time, shared invoices divided and called for funds, each co-owner's statement and
 space. With the `management` activity, property management for third parties (gérance):
@@ -22,17 +22,17 @@ role stored on the account.
 ## Requirements
 
 - PHP 8.2+, `doctrine/orm` 2.15 or 3
-- `omnisense/omnibase` 7.0 or later (7.x), `omnibridge/symfony` 3.0 or later, `omnibase/admin`
+- `omnisense/omnibase` 7.0 or later (7.x), `omnibridge/symfony` 3.0 or later, `omnipack/admin`
 - Symfony 7 or 8 (`config`, `dependency-injection`, `form`, `http-kernel`, `mailer`, `security-bundle`)
-- Suggested: `omnibase/ledger` (the books), `omnisense/omnitrade` with `omnitrade/stripe` (rents
+- Suggested: `omnipack/ledger` (the books), `omnisense/omnitrade` with `omnitrade/stripe` (rents
   paid online), `dompdf/dompdf` (PDF notices, receipts and statements), `omnisense/omnistate`
-  (companies read from the public registers), `omnibase/drive` (a shared ownership's and an owner's
+  (companies read from the public registers), `omnipack/drive` (a shared ownership's and an owner's
   cloud folders), `omnibank/files` (the owners' payouts as a SEPA file)
 
 ## Installation
 
 ```bash
-composer require omnibase/estate
+composer require omnipack/estate
 ```
 
 ```php

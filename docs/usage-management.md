@@ -27,7 +27,7 @@ does not run the activity.
   syndic's call, an insurance, the property tax paid for them; all taxes included, its file.
 - **The payouts** (`Entity\MandatePayout`, `Enum\PayoutStatus`): issued, in a SEPA file, paid.
 - **The owner's statement** (`Model\MandateStatement`, *compte rendu de gérance*), its PDF and
-  e-mail; **the owner's space** (`/proprietaire`) and **their cloud folder** with omnibase/drive.
+  e-mail; **the owner's space** (`/proprietaire`) and **their cloud folder** with omnipack/drive.
 
 ## The service
 
@@ -60,7 +60,7 @@ immobilière », a financial guarantee for the funds held, a separate account fo
 of mandates, an account rendered to each owner). The French treatment follows:
 
 - **the owners' money sits on a separate bank account** - the escrow account, *compte séquestre*
-  or *compte mandant*. omnibase/ledger marks one of the book's bank accounts so
+  or *compte mandant*. omnipack/ledger marks one of the book's bank accounts so
   (`BankAccount::$escrow`, « Compte séquestre » on its screen); the rents collected by hand for a
   managed home are posted to its 512x, the payouts leave from it (512 when the book has none);
 - **each owner has their own account**, 4671 + their reference (a ledger `Party` of kind
@@ -116,7 +116,7 @@ of mandates, an account rendered to each owner). The French treatment follows:
    <date> » as the remittance information. The payouts are marked exported. Without
    omnibank/files, the page says to transfer them by hand. A file leaves from one account: one
    agency's payouts at a time.
-4. **Paid**: the bank line comes on the escrow account's statement; omnibase/ledger's `Matcher`
+4. **Paid**: the bank line comes on the escrow account's statement; omnipack/ledger's `Matcher`
    finds the payout's reference in it (0.99) against the open 4678 item, `Reconciler::apply()`
    posts and letters it, and `Ledger\ManagementSettlement` (on `BankLineReconciled`) marks the
    payout paid (`bank:<line>`), without posting it again - as `BankSettlement` does for rents.
@@ -140,7 +140,7 @@ From the owner's side, what the agency holds for them is positive:
   in the balance.
 
 Built from estate's records - the same the books are posted from - so it holds with or without
-omnibase/ledger. A rent counts while the mandate runs. The PDF is
+omnipack/ledger. A rent counts while the mandate runs. The PDF is
 `@Estate/pdf/mandate_statement.html.twig`; the e-mail `@Estate/email/mandate_statement.html.twig`
 attaches it, and the PDF lands in the owner's folder (« Comptes rendus »). Periods are
 `Model\Period` keys (`2026-10`, `2026-Q3`, `2026`); `StatementFrequency::lastClosed($today)` is
@@ -158,9 +158,9 @@ PDFs (`/proprietaire/{id}/compte-rendu/{period}`, `estate_owner_statement`), the
 and their cloud folder. Several mandates: a switch between them (`?mandat=<id>`).
 `EstateVoter::MANDATE_VIEW`: the management everything; an owner their mandates and payouts.
 
-## The cloud folder (optional: omnibase/drive)
+## The cloud folder (optional: omnipack/drive)
 
-estate does not require omnibase/drive. When it is installed, `Drive\MandatorFolders` is a service
+estate does not require omnipack/drive. When it is installed, `Drive\MandatorFolders` is a service
 and `Management` takes it as optional:
 
 - `Propriétaires/<name>`, the team's (`drive.default_audience`), with a « Comptes rendus » folder;

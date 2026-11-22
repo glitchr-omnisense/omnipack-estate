@@ -8,17 +8,17 @@ order: 10
 ## Requirements
 
 What `composer.json` requires: PHP 8.2 or later, `doctrine/orm` 2.15 or 3, `omnisense/omnibase`
-7.0 or later (7.x), `omnibridge/symfony` 3.0 or later, `omnibase/admin`, and `symfony/config`,
+7.0 or later (7.x), `omnibridge/symfony` 3.0 or later, `omnipack/admin`, and `symfony/config`,
 `dependency-injection`, `form`, `http-kernel`, `mailer` and `security-bundle` 7 or 8.
 
 What it suggests, each loaded only when present (`config/services.php`):
 
 | Package | Adds |
 |---|---|
-| `omnibase/ledger` | rent calls, payments and work invoices posted to the organisation's book (`Service\Books`); bank lines reconciled with rent calls pay them (`Ledger\BankSettlement`), and no longer once taken back (`Ledger\BankUnsettlement`); associates read the books (`Ledger\AssociateBookAccess`) and their accounts in their space (`Ledger\CompanyAccounts`) |
+| `omnipack/ledger` | rent calls, payments and work invoices posted to the organisation's book (`Service\Books`); bank lines reconciled with rent calls pay them (`Ledger\BankSettlement`), and no longer once taken back (`Ledger\BankUnsettlement`); associates read the books (`Ledger\AssociateBookAccess`) and their accounts in their space (`Ledger\CompanyAccounts`) |
 | `omnisense/omnitrade` with `omnitrade/stripe` | rents paid online by card or SEPA debit (`Service\OnlinePayments`) |
 | `dompdf/dompdf` | notices, receipts and certificates as PDF (without it, printable pages) |
-| `omnibase/drive` | a shared ownership's folder, shared with its co-owners (`Drive\OwnershipFolders`); an owner's folder under management, shared with them read-only (`Drive\MandatorFolders`); a sale mandate's folder, shared read-only with its sellers and its buyer (`Drive\SaleFolders`); a tenant's folder for each tenant of a signed lease, shared with them read-only (`Drive\LeaseFolders`); a flatshare's common folder and group of occupants, for a lease with two occupants or more (`Drive\FlatshareFolders`, with omnibase/drive's groups); each person's space for files shared on upload (`Drive\EstateSpaces`) |
+| `omnipack/drive` | a shared ownership's folder, shared with its co-owners (`Drive\OwnershipFolders`); an owner's folder under management, shared with them read-only (`Drive\MandatorFolders`); a sale mandate's folder, shared read-only with its sellers and its buyer (`Drive\SaleFolders`); a tenant's folder for each tenant of a signed lease, shared with them read-only (`Drive\LeaseFolders`); a flatshare's common folder and group of occupants, for a lease with two occupants or more (`Drive\FlatshareFolders`, with omnipack/drive's groups); each person's space for files shared on upload (`Drive\EstateSpaces`) |
 | `omnibank/files` | the owners' payouts as a SEPA credit transfer file, pain.001.001.03 (`Management::sepa()`) |
 | `omnisense/omnistate` (with `omnistate/annuaire-entreprises`, `omnistate/vies`) | a company's identity read from the registers (`Service\CompanyRecords`, `estate:company:refresh`) |
 | `omnisense/omnisign` with `omnisign/docuseal` or `omnisign/yousign` (and omnisense/omnibase's `Base\Service\Signatures`) | the lease and its inventory signed electronically (`Signature\LeaseSignatures`, [Signatures](usage-signature.md)); its envelopes in the core's `signature_envelope` table |
@@ -113,7 +113,7 @@ ownership_share, ownership_invoice, ownership_call, ownership_payment; with prop
 mandate_fee, mandate_expense, mandate_payout; with sales (read only when the site runs
 `transaction`) sale_mandate, sale_mandate_seller, buyer, visit, offer, sale, sale_event; the
 homes' plans and stories room, story_entry, story_entry_work_order, story_photo (and the columns
-`estate_unit.planBackground`, `planBackgroundScale`, `planBackgroundX`, `planBackgroundY`, `estate_document.phase`, `view`). omnibase/ledger's `ledger_bank_account` has an
+`estate_unit.planBackground`, `planBackgroundScale`, `planBackgroundX`, `planBackgroundY`, `estate_document.phase`, `view`). omnipack/ledger's `ledger_bank_account` has an
 `escrow` column (the escrow account).
 
 ## The crons

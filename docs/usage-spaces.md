@@ -53,7 +53,7 @@ they live there.
   rents called and received and the rate, late rents and their total, the last six months side
   by side, open work orders, what works cost this year, how rents were paid, the online part),
   the feed (15 lines), the units, the six next deadlines, the associates and their shares, a link
-  to `estate.documents_route` when set, and - with omnibase/ledger - the accounts
+  to `estate.documents_route` when set, and - with omnipack/ledger - the accounts
   (`Ledger\CompanyAccounts::of()`: the year's compte de résultat so far beside the year before,
   each associate's share of the result by their shares - an SCI is transparent -, the bank
   accounts' balances and their eight latest movements). Read-only.
@@ -68,9 +68,9 @@ they live there.
 
 A user who is none of these gets a 403 on that space.
 
-## The cloud folders (optional: omnibase/drive)
+## The cloud folders (optional: omnipack/drive)
 
-With omnibase/drive installed, each business makes its people's folders, shared by name once they
+With omnipack/drive installed, each business makes its people's folders, shared by name once they
 have an account: a tenant's `Locataires/<name>` (`Drive\LeaseFolders`), a flatshare's
 `Colocations/<home>` (`Drive\FlatshareFolders`), an owner's
 `Propriétaires/<name>` (`Drive\MandatorFolders`), a shared ownership's `Indivisions/<name>`
@@ -87,14 +87,14 @@ a log line).
 
 **A flatshare's folder and group.** A signed lease with two occupants or more
 (`Lease::isShared()`: its tenant and co-tenants, not its guarantors) is a flatshare, and gets, with
-omnibase/drive's groups (`ShareGroup`, from the release that has them):
+omnipack/drive's groups (`ShareGroup`, from the release that has them):
 
 - a group, « Colocation <home> », whose members are its occupants **who have an account**: kept so
   whenever the lease's folders are made - the lease or a party saved, a party deleted (alone or in a
   batch), an invitation accepted. The group is the lease's: someone the team adds to it by hand is
   taken off at the next sync (share the folder with them by name instead). The lease knows it by
   its id (`Lease::$groupId`, column `estate_lease.groupId`, no foreign key: estate does not require
-  omnibase/drive), so a group the team renames keeps its new name; a group the team made before
+  omnipack/drive), so a group the team renames keeps its new name; a group the team made before
   under that very name, held by no lease, is taken rather than a second one made;
 - a common folder, `Colocations/<home>`, the team's (`drive.default_audience`), shared **read only**
   with that group (`Lease::$folder`, column `estate_lease.folder`): the documents of the whole
@@ -113,7 +113,7 @@ otherwise: one would have to say per lease what the occupants are to each other,
 not record; the team renames the group in the cloud when it wants (« Famille Weber »), and the
 name it gives is kept.
 
-**Each person's space.** `Drive\EstateSpaces` is omnibase/drive's `SpaceProviderInterface`: a file
+**Each person's space.** `Drive\EstateSpaces` is omnipack/drive's `SpaceProviderInterface`: a file
 the team shares on upload with someone goes into their tenant's folder (their lease running), else
 their owner's folder (with `management`), else their ownership's (a co-owner, with `ownership`) -
 made if missing. Anyone else is none of estate's: the drive's own place (`drive.spaces_root`).
@@ -127,4 +127,4 @@ made if missing. Anyone else is none of estate's: the drive's own place (`drive.
 | `estate_spaces()` | the signed-in user's spaces (`{key, route}`), for the header and "Mon accès" |
 | `estate_online_payment()` | whether online payment is on |
 | `x\|euros(round = false)` | cents as the pages write money: `1 234,56 €` (narrow no-break spaces), `—` for `null`; `round` drops the cents |
-| `path\|estate_folder` | a cloud folder's path as the cloud's links write it: omnibase/drive's `drive_slug` when the site has it (`drive.slugs`), the path as it is otherwise |
+| `path\|estate_folder` | a cloud folder's path as the cloud's links write it: omnipack/drive's `drive_slug` when the site has it (`drive.slugs`), the path as it is otherwise |
