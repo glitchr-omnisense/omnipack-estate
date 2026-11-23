@@ -30,11 +30,10 @@
     },
     "require": {
         "php": "^8.2",
-        "doctrine/doctrine-bundle": "^2.10|^3.0",
-        "doctrine/orm": "^2.15|^3.0",
-        "omnibridge/symfony": "^3.0",
-        "omnisense/omnibase": "^7.0",
+        "doctrine/collections": "^3.1",
+        "omnibridge/symfony": "^3.2",
         "omnipack/admin": "^2.0",
+        "omnisense/omnibase": "^7.2",
         "symfony/config": "^7.0|^8.0",
         "symfony/dependency-injection": "^7.0|^8.0",
         "symfony/form": "^7.0|^8.0",
@@ -43,16 +42,20 @@
         "symfony/security-bundle": "^7.0|^8.0"
     },
     "require-dev": {
+        "doctrine/doctrine-bundle": "^2.10|^3.0",
+        "doctrine/orm": "^2.15|^3.0",
         "dompdf/dompdf": "^3.0",
-        "omnipack/drive": "^2.0",
-        "omnipack/ledger": "^2.0",
         "omnibridge/doctrine": "^3.0|^4.0",
-        "omnibridge/eloquent": "^2.0",
+        "omnibridge/eloquent": "^2.2",
+        "omnipack/drive": "^2.2",
+        "omnipack/ledger": "^3.0",
         "omnisense/omnisign": "^1.2",
         "omnistate/insee": "^1.0",
         "omnitrade/stripe": "^1.0",
         "phpunit/phpunit": "^11.0|^12.0",
+        "symfony/framework-bundle": "^6.4|^7.0|^8.0",
         "symfony/http-client": "^7.0|^8.0",
+        "symfony/twig-bundle": "^6.4|^7.0|^8.0",
         "twig/intl-extra": "^3.0",
         "twig/twig": "^3.0"
     },
@@ -60,6 +63,8 @@
         "omnibase/estate": "self.version"
     },
     "suggest": {
+        "omnibridge/doctrine": "The persistence on Doctrine's ORM (base.persistence: doctrine): the bundle reads and writes through it",
+        "omnibridge/eloquent": "The persistence on Illuminate's database (base.persistence: eloquent): the bundle reads and writes through it",
         "omnipack/ledger": "Rent calls, payments and work invoices posted to the company's books; an agency's management and sale fees",
         "omnisense/omnitrade": "Rent paid online (omnitrade/stripe: card and SEPA debit)",
         "dompdf/dompdf": "Rent notices, receipts, co-owners' and owners' statements as PDF",

@@ -7,8 +7,8 @@ order: 10
 
 ## Requirements
 
-What `composer.json` requires: PHP 8.2 or later, `doctrine/orm` 2.15 or 3, `omnisense/omnibase`
-7.0 or later (7.x), `omnibridge/symfony` 3.0 or later, `omnipack/admin`, and `symfony/config`,
+What `composer.json` requires: PHP 8.2 or later, `omnisense/omnibase`
+7.2 or later (7.x), `omnibridge/symfony` 3.2 or later, `omnipack/admin`, and `symfony/config`,
 `dependency-injection`, `form`, `http-kernel`, `mailer` and `security-bundle` 7 or 8.
 
 What it suggests, each loaded only when present (`config/services.php`):
@@ -103,6 +103,11 @@ The plan editor's and the before/after slider's scripts and the slider's stylesh
 bin/console doctrine:migrations:diff
 bin/console doctrine:migrations:migrate
 ```
+
+With omnibridge/eloquent instead of Doctrine, `bin/console omnibridge:schema:create` makes the tables on an empty
+database and `bin/console omnibridge:schema:update --force` brings them up to date after an upgrade. The bundle
+requires no Doctrine package: the persistence is the site's choice (with omnibridge/doctrine, the site requires
+doctrine/orm and doctrine/doctrine-bundle itself).
 
 Tables `estate_*`: organisation, building, unit, unit_photo, associate, member, lease,
 lease_party, rent_call, payment, contractor, work_order, work_order_event, document, notice,

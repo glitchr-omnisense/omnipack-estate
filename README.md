@@ -21,8 +21,8 @@ role stored on the account.
 
 ## Requirements
 
-- PHP 8.2+, `doctrine/orm` 2.15 or 3
-- `omnisense/omnibase` 7.0 or later (7.x), `omnibridge/symfony` 3.0 or later, `omnipack/admin`
+- PHP 8.2+
+- `omnisense/omnibase` 7.2 or later (7.x), `omnibridge/symfony` 3.2 or later, `omnipack/admin`
 - Symfony 7 or 8 (`config`, `dependency-injection`, `form`, `http-kernel`, `mailer`, `security-bundle`)
 - Suggested: `omnipack/ledger` (the books), `omnisense/omnitrade` with `omnitrade/stripe` (rents
   paid online), `dompdf/dompdf` (PDF notices, receipts and statements), `omnisense/omnistate`
@@ -50,6 +50,11 @@ estate_controller:
 ```
 
 Then the schema (`doctrine:migrations:diff`, `doctrine:migrations:migrate`) and the crons:
+
+With omnibridge/eloquent instead of Doctrine, `bin/console omnibridge:schema:create` makes the tables on an empty
+database and `bin/console omnibridge:schema:update --force` brings them up to date after an upgrade. The bundle
+requires no Doctrine package: the persistence is the site's choice (with omnibridge/doctrine, the site requires
+doctrine/orm and doctrine/doctrine-bundle itself).
 
 ```cron
 0 6 25 * *  bin/console estate:rent:call              # next month's rents, on the 25th
