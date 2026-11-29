@@ -52,7 +52,8 @@ they live there.
   (`Service\Figures::of()`: units, lettable, let, vacant, occupancy, monthly rent, the year's
   rents called and received and the rate, late rents and their total, the last six months side
   by side, open work orders, what works cost this year, how rents were paid, the online part),
-  the feed (15 lines), the units, the six next deadlines, the associates and their shares, a link
+  the feed (15 lines), the units, the six next deadlines (with omnipack/company: its `Deadline`s
+  carrying the organisation's SIREN or none), the associates and their shares, a link
   to `estate.documents_route` when set, and - with omnipack/ledger - the accounts
   (`Ledger\CompanyAccounts::of()`: the year's compte de résultat so far beside the year before,
   each associate's share of the result by their shares - an SCI is transparent -, the bank

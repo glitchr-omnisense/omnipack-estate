@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+The company's deadlines leave the bundle for omnipack/company (`Base\Company\Entity\Deadline`, table
+`company_deadline`), where they gain reminders to the administrators and a dashboard card.
+
+- `Base\Estate\Entity\Deadline` (table `estate_deadline`) and `DeadlineCrudController` (`/admin/deadlines`) are
+  removed. A site keeps its rows by copying them into `company_deadline` before dropping `estate_deadline`, each
+  organisation becoming its SIREN (`siren`), then registers omnipack/company.
+- The associates' page (`/associes`) reads omnipack/company's `Deadlines::of()` for the organisation's SIREN, with
+  the deadlines carrying no SIREN (the site's own company); without omnipack/company (a `suggest`) the panel is left
+  out.
+
 ## 2.0.0
 
 omnibase/estate: property management for omnibase - organisations, buildings and units, associates, leases and tenants, rent calls, receipts and online payment, contractors and work orders, shared ownerships, management and sale mandates, invitations and a private space for each, posting to omnibase/ledger - on omnisense/omnibase 7.0's agnostic repositories (the finder language), any persistence behind them: the rent calls' monthly totals are findValuesBy() with aggregates, the joins deep criteria paths, each query written once and compiled by omnibridge/doctrine or omnibridge/eloquent; writes go through the unit of work.

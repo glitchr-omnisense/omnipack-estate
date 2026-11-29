@@ -54,10 +54,13 @@
 </section>
 
 <div class="estate-stack">
+    {# omnipack/company's deadlines (Base\Company\Service\Deadlines): null without it. #}
+    {% if deadlines is not null %}
     <section class="estate-panel">
         <h2>{{ '@estate.associate.deadlines'|trans }}</h2>
         <ul class="estate-list">{% for d in deadlines %}<li><strong>{{ d.title }}</strong><span>{{ d.next|format_date('long') }}</span></li>{% else %}<li class="estate-muted">{{ '@estate.associate.no_deadline'|trans }}</li>{% endfor %}</ul>
     </section>
+    {% endif %}
     <section class="estate-panel">
         <h2>{{ '@estate.associate.partners'|trans }}</h2>
         <ul class="estate-list">{% for a in associates %}<li><strong>{{ a.name }}</strong><span>{{ ('@estate.quality.' ~ a.quality.value)|trans }} · {{ '@estate.associate.shares'|trans({count: a.shares, rate: shares ? (100 * a.shares / shares)|round(1) : 0}) }}</span></li>{% endfor %}</ul>

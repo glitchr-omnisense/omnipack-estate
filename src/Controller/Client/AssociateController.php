@@ -4,12 +4,12 @@ namespace Base\Estate\Controller\Client;
 
 use Base\Entity\User;
 use Base\Estate\Entity\Associate;
-use Base\Estate\Entity\Deadline;
 use Base\Estate\Ledger\CompanyAccounts;
 use Base\Estate\Repository\ActivityRepository;
 use Base\Estate\Repository\UnitRepository;
 use Base\Estate\Service\Figures;
 use Base\Estate\Service\Spaces;
+use Base\Company\Service\Deadlines;
 use Base\Database\Repository\Repositories;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -23,7 +23,9 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
  * let and what is free, rents called and received, what is late, works and
  * their cost, the next deadlines, the day-to-day, the documents - and, with
  * omnibase/ledger, its accounts: the year's result and each one's share, the
- * bank. Read-only.
+ * bank. Read-only. The deadlines are omnipack/company's: those carrying the
+ * organisation's SIREN and those carrying none (the site's own company);
+ * without omnipack/company the page leaves them out.
  */
 #[IsGranted('ROLE_USER')]
 #[Route('/associes')]
@@ -36,12 +38,10 @@ class AssociateController extends AbstractController
     }
 
     #[Route('', name: 'estate_associate')]
-    public function index(Request $request, Figures $figures, ActivityRepository $activities, UnitRepository $units, Repositories $repositories, ?CompanyAccounts $accounts = null): Response
+    public function index(Request $request, Figures $figures, ActivityRepository $activities, UnitRepository $units, Repositories $repositories, ?CompanyAccounts $accounts = null, ?Deadlines $deadlines = null): Response
     {
         $associate = $this->associate($request);
         $organisation = $associate->getOrganisation();
-        $deadlines = $repositories->of(Deadline::class)->findBy(['organisation' => $organisation]);
-        usort($deadlines, fn (Deadline $a, Deadline $b) => $a->next() <=> $b->next());
         $associates = $repositories->of(Associate::class)->findBy(['organisation' => $organisation], ['shares' => 'DESC']);
 
         return $this->render('@Estate/client/associate.html.twig', [
@@ -52,7 +52,7 @@ class AssociateController extends AbstractController
             'accounts' => $accounts?->of($organisation, $associates),
             'activities' => $activities->latest($organisation, 15),
             'units' => $units->findByOrganisation($organisation),
-            'deadlines' => \array_slice($deadlines, 0, 6),
+            'deadlines' => $deadlines?->of($organisation->getSiren(), 6),
             'associates' => $associates,
             'shares' => array_sum(array_map(fn (Associate $a) => $a->getShares(), $associates)),
             'documentsRoute' => $this->documentsRoute,
