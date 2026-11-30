@@ -78,7 +78,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "2.x-dev"
+            "dev-2.1.x": "2.1.x-dev"
         }
     },
     "prefer-stable": true

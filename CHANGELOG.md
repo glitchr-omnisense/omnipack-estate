@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [2.1.1] - 2026-11-30
+
 The company's deadlines leave the bundle for omnipack/company (`Base\Company\Entity\Deadline`, table
 `company_deadline`), where they gain reminders to the administrators and a dashboard card.
 
