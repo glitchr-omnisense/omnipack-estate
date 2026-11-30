@@ -51,7 +51,7 @@ use Base\Estate\Service\Activities;
  * management; the sales - sale mandates, buyers, visits, offers, sales and
  * their dashboard card - to transaction, the owners (sellers too) to
  * management and transaction. The rest - homes, buildings, the company, its team,
- * deadlines, the books - to every activity. A section left without items
+ * the books - to every activity. A section left without items
  * is left out.
  */
 class ActivityMenu

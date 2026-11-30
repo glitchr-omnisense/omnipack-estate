@@ -34,7 +34,7 @@ public function configureWidgetItems(): iterable
 | management | the owners, their mandates, the expenses charged to them, their payouts (`Mandator`, `Mandate*`), the statements and payouts pages (`estate_admin_management_statements`, `estate_admin_management_payouts`), the card `estate_management` ([Property management](usage-management.md#the-back-office)) |
 | transaction | the sale mandates, buyers, visits, offers (`SaleMandate`, `Buyer`, `Visit`, `Offer`, `Sale*`), the sales page (`estate_admin_transaction_sales`), the card `estate_transaction` ([Sales](usage-transaction.md#the-back-office)) |
 | management, transaction | the owners (`Mandator`: owners under management, sellers) |
-| every activity | the homes, their photos, the buildings, the company, the team, deadlines, invitations, the activity log, and everything not estate's (the books, the site) |
+| every activity | the homes, their photos, the buildings, the company, the team, invitations, the activity log, and everything not estate's (the books, the site) |
 
 A section left without items is left out. `ActivityMenu::allows($item)` and `activitiesOf($item)`
 answer for one item.
@@ -58,7 +58,6 @@ answer for one item.
 | `StoryEntryCrudController` | `story-entries` | **Photos et réseaux**: the photos and their clearance, the linked work orders, publishing, the images and texts for the networks ([Plans, stories and works](usage-plans-stories.md)) |
 | `DocumentCrudController` | `documents` | |
 | `NoticeCrudController` | `notices` | **Envoyer aux locataires** |
-| `DeadlineCrudController` | `deadlines` | |
 | `ApplicationCrudController` | `applications` | no new; the next steps (shortlist, visit, decline, accept) while open |
 | `ActivityCrudController` | `activities` | no new nor edit |
 | `InvitationCrudController` | `invitations` | no new nor edit |

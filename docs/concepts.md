@@ -16,7 +16,6 @@ its unit or lease, with `onDelete: CASCADE`.
 | `Member` | `estate_member`, unique on organisation and user | the management team: `name`, `email`, `title`, `user` |
 | `Associate` | `estate_associate` | `firstName`, `lastName`, `email`, `phone`, `shares`, `quality` (`MANAGER`, `ASSOCIATE`), `since`, `public`, `bio`, `portrait` (4 MB), `user` |
 | `Contractor` | `estate_contractor` | `company`, `contactName`, `trade`, `siret`, `email`, `phone`, `iban`, `user` |
-| `Deadline` | `estate_deadline` | `title`, `dueOn`, `yearly` (`true`), `notes`; `next(?$today)` - the next date, a yearly one moved year after year |
 | `Activity` | `estate_activity` | the associates' feed: `kind` (`ActivityKind`), `message`, `amount`, `unit`, `happenedAt` |
 
 `user` links a person to their account once they accepted an invitation (`SET NULL` when the

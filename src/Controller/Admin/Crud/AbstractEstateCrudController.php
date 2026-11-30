@@ -29,7 +29,7 @@ abstract class AbstractEstateCrudController extends AbstractCrudController
         'Associate' => ['Associé·e', 'Associés'], 'Building' => ['Immeuble', 'Immeubles'], 'Unit' => ['Bien', 'Biens'],
         'UnitPhoto' => ['Photo', 'Photos des biens'], 'Lease' => ['Bail', 'Baux'], 'LeaseParty' => ['Locataire ou garant', 'Locataires et garants'],
         'RentCall' => ['Appel de loyer', 'Appels de loyer'], 'Payment' => ['Paiement', 'Paiements reçus'], 'Contractor' => ['Artisan', 'Artisans'],
-        'WorkOrder' => ['Intervention', 'Interventions'], 'Notice' => ['Avis aux locataires', 'Avis aux locataires'], 'Deadline' => ['Échéance', 'Échéances'],
+        'WorkOrder' => ['Intervention', 'Interventions'], 'Notice' => ['Avis aux locataires', 'Avis aux locataires'],
         'Invitation' => ['Invitation', 'Invitations'], 'Activity' => ['Activité', 'Journal d\'activité'],
         'Document' => ['Document', 'Documents des biens'], 'Application' => ['Candidature', 'Candidatures'],
         'Ownership' => ['Indivision', 'Indivisions'], 'OwnershipShare' => ['Quote-part', 'Quotes-parts des indivisaires'],
