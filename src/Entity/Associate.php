@@ -48,6 +48,20 @@ class Associate
     #[ORM\Column(type: 'date_immutable', nullable: true)]
     private ?\DateTimeImmutable $since = null;
 
+    /** The day they left the company (their shares sold or handed over): from then on they hold none. */
+    #[ORM\Column(type: 'date_immutable', nullable: true)]
+    private ?\DateTimeImmutable $leftOn = null;
+
+    /** Their own address (the statement of their share of the income is sent there; cadre IX of the 2072). */
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $address = null;
+
+    #[ORM\Column(length: 12, nullable: true)]
+    private ?string $postcode = null;
+
+    #[ORM\Column(length: 120, nullable: true)]
+    private ?string $city = null;
+
     /** Shown on the public site ("La société"): only when they agreed to. */
     #[ORM\Column]
     private bool $public = false;
@@ -88,6 +102,21 @@ class Associate
     public function setQuality(AssociateQuality $quality): self { $this->quality = $quality; return $this; }
     public function getSince(): ?\DateTimeImmutable { return $this->since; }
     public function setSince(?\DateTimeImmutable $since): self { $this->since = $since; return $this; }
+    public function getLeftOn(): ?\DateTimeImmutable { return $this->leftOn; }
+    public function setLeftOn(?\DateTimeImmutable $leftOn): self { $this->leftOn = $leftOn; return $this; }
+    public function getAddress(): ?string { return $this->address; }
+    public function setAddress(?string $address): self { $this->address = $address; return $this; }
+    public function getPostcode(): ?string { return $this->postcode; }
+    public function setPostcode(?string $postcode): self { $this->postcode = $postcode; return $this; }
+    public function getCity(): ?string { return $this->city; }
+    public function setCity(?string $city): self { $this->city = $city; return $this; }
+
+    /** "12 rue …, 67000 Strasbourg" */
+    public function getFullAddress(): string
+    {
+        return trim(implode(', ', array_filter([$this->address, trim($this->postcode.' '.$this->city)])));
+    }
+
     public function isPublic(): bool { return $this->public; }
     public function setPublic(bool $public): self { $this->public = $public; return $this; }
     public function getBio(): ?string { return $this->bio; }

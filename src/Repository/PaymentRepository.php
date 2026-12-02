@@ -2,6 +2,7 @@
 
 namespace Base\Estate\Repository;
 
+use Base\Estate\Entity\Organisation;
 use Base\Estate\Entity\Payment;
 use Base\Estate\Enum\PaymentMethod;
 use Base\Database\Repository\Finder\Criterion;
@@ -55,5 +56,17 @@ class PaymentRepository extends ServiceEntityRepository
     public function forUnits(array $units): array
     {
         return $this->findBy(['rentCall.lease.unit' => array_values($units)], ['paidOn' => 'ASC', 'id' => 'ASC']);
+    }
+
+    /**
+     * @return list<Payment> the money an organisation's homes received over [$from, $to] (paid on those days), the
+     *                       oldest first - a year's rents received, for its return (Tax\RentalIncomeReturn)
+     */
+    public function receivedBetween(Organisation $organisation, \DateTimeImmutable $from, \DateTimeImmutable $to): array
+    {
+        return $this->findBy([
+            'rentCall.lease.unit.organisation' => $organisation,
+            Group::of(Parser::SEPARATOR_AND, Criterion::of('paidOn', $from, Parser::OPTION_GREATER_EQUAL), Criterion::of('paidOn', $to, Parser::OPTION_LOWER_EQUAL)),
+        ], ['paidOn' => 'ASC', 'id' => 'ASC']);
     }
 }

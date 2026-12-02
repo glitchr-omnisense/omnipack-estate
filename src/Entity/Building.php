@@ -35,6 +35,21 @@ class Building
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $access = null;
 
+    /**
+     * Its number of premises (locaux) as the 2072 counts them, when it is not the number of its units: line 7's
+     * flat amount is 20 EUR each.
+     */
+    #[ORM\Column(nullable: true)]
+    private ?int $premises = null;
+
+    /** The 2072's code of a specific deduction (Borloo, Cosse...: Base\Estate\Tax\Form2072::DEDUCTION_CODES), none without. */
+    #[ORM\Column(length: 4, nullable: true)]
+    private ?string $deductionCode = null;
+
+    /** The 2072's nature of the building: U, R, IR, AP, M, P, AU (Form2072::NATURES). */
+    #[ORM\Column(length: 4, nullable: true)]
+    private ?string $nature = null;
+
     public function __construct(Organisation $organisation, string $name = '')
     {
         $this->organisation = $organisation;
@@ -57,4 +72,16 @@ class Building
     public function setBuiltIn(?int $builtIn): self { $this->builtIn = $builtIn; return $this; }
     public function getAccess(): ?string { return $this->access; }
     public function setAccess(?string $access): self { $this->access = $access; return $this; }
+    public function getPremises(): ?int { return $this->premises; }
+    public function setPremises(?int $premises): self { $this->premises = null === $premises ? null : max(0, $premises); return $this; }
+    public function getDeductionCode(): ?string { return $this->deductionCode; }
+    public function setDeductionCode(?string $deductionCode): self { $this->deductionCode = '' === trim((string) $deductionCode) ? null : trim((string) $deductionCode); return $this; }
+    public function getNature(): ?string { return $this->nature; }
+    public function setNature(?string $nature): self { $this->nature = '' === trim((string) $nature) ? null : strtoupper(trim((string) $nature)); return $this; }
+
+    /** "12 rue …, 67000 Strasbourg" */
+    public function getFullAddress(): string
+    {
+        return trim(implode(', ', array_filter([$this->address, trim($this->postcode.' '.$this->city)])));
+    }
 }
