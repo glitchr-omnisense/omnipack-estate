@@ -43,7 +43,7 @@ answer for one item.
 
 | CRUD | Slug | Actions of its own |
 |---|---|---|
-| `OrganisationCrudController` | `organisations` | **Lire les registres** (with omnisense/omnistate); **Revenus locatifs (déclaration)**: the return of its country ([The rental income return](usage-tax-return.md)) |
+| `OrganisationCrudController` | `organisations` | **Lire les registres** (with omnisense/omnistate); `associateStatement`, an associate's statement of the rental income return, linked from the return's worksheet - itself omnipack/ledger's « Déclarations fiscales » on the company's book ([The rental income return](usage-tax-return.md)) |
 | `LoanCrudController` | `loans` | the interest paid each year |
 | `MemberCrudController` | `members` | **Inviter** |
 | `AssociateCrudController` | `associates` | **Inviter** |

@@ -668,7 +668,6 @@ surety:
 
 # The 2072-S (Base\Estate\Tax): the official labels of the form, millésime 2026.
 tax:
-  action: "Revenus locatifs (déclaration)"
   year: "Année des revenus"
   pdf: "PDF"
   open: "En cours"
@@ -680,17 +679,12 @@ tax:
     close: "Clôturer (figer les parts des associés)"
     close_confirm: "Clôturer l'année {year} ? Les parts des associés en fin d'année seront figées."
     reopen: "Rouvrir"
-  flash:
-    saved: "{document} {year} : montants enregistrés."
-    closed: "{document} {year} : clôturé, les parts des associés sont figées."
-    reopened: "{document} {year} : rouvert."
-    closed_already: "{document} {year} : clôturé, à rouvrir pour le modifier."
-  # The French return (Base\Estate\Tax\France): its own words, its document « Cerfa 2072 ».
+  # The French return (Base\Estate\Tax\France): its own words, its document « CERFA 2072 ».
   fr:
-    document: "Cerfa 2072"
-    title: "Cerfa 2072 - revenus {year}"
+    document: "CERFA 2072"
+    title: "CERFA 2072 - revenus {year}"
     subtitle: "{company} · formulaire {form}, millésime {millesime}"
-    online: "La 2072-S se dépose en ligne (espace professionnel, « Déclarer / Revenus SCI non soumises à l'IS ») : ce cerfa 2072 donne les montants à reporter case par case, en euros."
+    online: "La 2072-S se dépose en ligne (espace professionnel, « Déclarer / Revenus SCI non soumises à l'IS ») : ce CERFA 2072 donne les montants à reporter case par case, en euros."
     warning:
       millesime: "Le formulaire des revenus {year} n'est pas encore publié : les cases sont celles du millésime {millesime} (revenus {previous}). À revoir à sa parution."
       no_books: "Pas de comptabilité tenue ici pour cette société : seuls les loyers encaissés, le forfait de la ligne 7, les emprunts et les montants saisis sont repris."
@@ -814,7 +808,7 @@ tax:
     document_statements: "Relevés des associés"
     statement:
       title: "Relevé de l'associé - revenus fonciers {year}"
-      lead: "Attestation annuelle de la société civile immobilière non soumise à l'impôt sur les sociétés (cerfa n° 2072-S), à reporter sur votre déclaration de revenus fonciers n° 2044."
+      lead: "Attestation annuelle de la société civile immobilière non soumise à l'impôt sur les sociétés (CERFA n° 2072-S), à reporter sur votre déclaration de revenus fonciers n° 2044."
       company: "Société"
       associate: "Associé"
       shares: "{shares, plural, =0 {Aucune part} one {# part} other {# parts}} sur {total} au 31 décembre {year} ({rate})"

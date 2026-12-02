@@ -12,7 +12,7 @@ use Base\Ledger\Entity\Book;
 /**
  * The ledger's "building" axis: a building's name for its id, and what the bank review offers to choose when a
  * line is categorized, split or made a rule - the buildings of the organisation whose book it is. A home that is
- * in no building is its own building for the rental income return (Tax\TaxForms): it is offered on the "unit" axis
+ * in no building is its own building for the rental income return (Tax\France\RentalIncomeReturn): it is offered on the "unit" axis
  * (the one estate already posts its rents with, named by UnitDimensionLabeler), so a charge of a lone house is
  * given to the house itself rather than to a building it is not in. An organisation with no such home is offered
  * the buildings alone.

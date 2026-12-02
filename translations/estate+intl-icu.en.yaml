@@ -668,7 +668,6 @@ surety:
 
 # The 2072-S (Base\Estate\Tax): the French form's labels, in English.
 tax:
-  action: "Rental income return"
   year: "Income year"
   pdf: "PDF"
   open: "Open"
@@ -680,12 +679,7 @@ tax:
     close: "Close (freeze the associates' shares)"
     close_confirm: "Close {year}? The associates' shares at the year's end will be frozen."
     reopen: "Reopen"
-  flash:
-    saved: "{document} {year}: amounts saved."
-    closed: "{document} {year}: closed, the associates' shares are frozen."
-    reopened: "{document} {year}: open again."
-    closed_already: "{document} {year}: closed, reopen it to change it."
-  # The French return (Base\Estate\Tax\France): its own words, its document « Cerfa 2072 ».
+  # The French return (Base\Estate\Tax\France): its own words, its document « CERFA 2072 ».
   fr:
     document: "2072 return"
     title: "2072-S return - income {year}"

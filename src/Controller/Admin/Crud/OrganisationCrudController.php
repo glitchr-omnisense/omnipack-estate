@@ -5,7 +5,6 @@ namespace Base\Estate\Controller\Admin\Crud;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
 use Base\Estate\Entity\Organisation;
-use Base\Estate\Tax\TaxForms;
 use Base\Field\BooleanField;
 use Base\Field\DateField;
 use Base\Field\DateTimeField;
@@ -13,37 +12,23 @@ use Base\Field\EmailField;
 use Base\Field\IdField;
 use Base\Field\IntegerField;
 use Base\Field\TextField;
-use Symfony\Contracts\Service\Attribute\Required;
 
 /**
  * The companies: their identity, their address, the IBAN rents are paid to, their books.
  * With glitchr/omnistate, the identity is read from the registers by the SIREN.
- * A company whose country has a rental income return (Tax\TaxForms) has its button, named after the form's
- * document: its pages are Organisation\TaxReturn, AdjustTaxReturn and AssociateStatement, the management's.
+ * Its rental income return is omnipack/ledger's page of its book (« Déclarations fiscales »); an associate's
+ * statement of it is Organisation\AssociateStatement, the management's.
  */
 class OrganisationCrudController extends AbstractEstateCrudController
 {
-    private ?TaxForms $taxForms = null;
-
-    #[Required]
-    public function setTaxForms(TaxForms $taxForms): void
-    {
-        $this->taxForms = $taxForms;
-    }
-
     public static function getEntityFqcn(): string { return Organisation::class; }
     public static function getPreferredIcon(): ?string { return 'fa-solid fa-building-columns'; }
 
     public function configureActions(Actions $actions): Actions
     {
         $actions = parent::configureActions($actions)
-            // The rental income return's pages: the management's (ROLE_ADMIN), never an associate's or a tenant's.
-            ->setPermissions(['taxReturn' => 'ROLE_ADMIN', 'adjustTaxReturn' => 'ROLE_ADMIN', 'associateStatement' => 'ROLE_ADMIN']);
-        $forms = $this->taxForms;
-        $tax = Action::new('taxReturn', '@estate.tax.action', 'fa-solid fa-file-invoice')
-            ->linkToCrudAction('taxReturn')
-            ->displayIf(fn (Organisation $o) => null !== $forms?->for($o));
-        $actions->add(Action::DETAIL, $tax);
+            // An associate's statement of the rental income return: the management's (ROLE_ADMIN), never an associate's or a tenant's.
+            ->setPermission('associateStatement', 'ROLE_ADMIN');
         if (!class_exists(\Omnistate\Omnistate::class)) {
             return $actions;
         }
@@ -68,7 +53,7 @@ class OrganisationCrudController extends AbstractEstateCrudController
         yield TextField::new('address', 'Adresse')->setRequired(false)->setColumns(6)->hideOnIndex();
         yield TextField::new('postcode', 'Code postal')->setRequired(false)->setColumns(2)->hideOnIndex();
         yield TextField::new('city', 'Ville')->setRequired(false)->setColumns(4);
-        yield TextField::new('country', 'Pays (code ISO)')->setRequired(false)->setColumns(2)->hideOnIndex()->setHelp('FR, BE, CH... : la déclaration des revenus locatifs proposée suit le pays.');
+        yield TextField::new('country', 'Pays (code ISO)')->setRequired(false)->setColumns(2)->hideOnIndex()->setHelp('FR, BE, CH... : les déclarations fiscales proposées sur son livre comptable suivent le pays.');
         yield EmailField::new('email', 'E-mail')->setRequired(false)->setColumns(4);
         yield TextField::new('phone', 'Téléphone')->setRequired(false)->setColumns(4)->hideOnIndex();
         yield TextField::new('iban', 'IBAN des loyers')->setRequired(false)->setColumns(4)->hideOnIndex()->setHelp('Imprimé sur les avis d\'échéance pour les virements.');

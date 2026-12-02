@@ -60,7 +60,7 @@ class PaymentRepository extends ServiceEntityRepository
 
     /**
      * @return list<Payment> the money an organisation's homes received over [$from, $to] (paid on those days), the
-     *                       oldest first - a year's rents received, for its return (Tax\RentalIncomeReturn)
+     *                       oldest first - a year's rents received, for its return (Tax\France\RentalIncomeReturn)
      */
     public function receivedBetween(Organisation $organisation, \DateTimeImmutable $from, \DateTimeImmutable $to): array
     {

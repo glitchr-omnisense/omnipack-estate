@@ -4,8 +4,8 @@ namespace Base\Estate\Tax\France;
 
 use Base\Estate\Entity\Building;
 use Base\Estate\Entity\Organisation;
-use Base\Estate\Entity\TaxReturn;
 use Base\Estate\Entity\Unit;
+use Base\Ledger\Entity\TaxReturn;
 
 /**
  * A year's 2072 as RentalIncomeReturn::compute() works it out, every amount in cents:

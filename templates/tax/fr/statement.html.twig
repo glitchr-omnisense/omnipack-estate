@@ -1,10 +1,12 @@
-{# An associate's statement of the French return, Cerfa 2072-S (Controller\Admin\Organisation\AssociateStatement): their lines A-E and where they go on the 2044, then the 2042. #}
+{# An associate's statement of the French return, CERFA 2072-S (Controller\Admin\Organisation\AssociateStatement): their lines A-E and where they go on the 2044, then the 2042. #}
 {% extends '@Estate/pdf/_document.html.twig' %}
 {% trans_default_domain 'estate' %}
+{% import '@Estate/tax/fr/_macros.html.twig' as tax %}
 {% set form = figures.form %}
 {% set title = 'tax.fr.statement.title'|trans({year: year}) ~ ' - ' ~ share.name %}
 {% block recipient %}<strong>{{ share.name }}</strong>{% if share.address %}<br>{{ share.address }}{% endif %}{% endblock %}
 {% block document %}
+<style>.eur { padding-left: 1.5pt; }</style>
 <h1>{{ 'tax.fr.statement.title'|trans({year: year}) }}</h1>
 <div class="ref">{{ 'tax.fr.statement.lead'|trans }}</div>
 
@@ -17,7 +19,7 @@
 <table class="amounts">
     <tr><td><strong>{{ 'tax.fr.statement.line'|trans }}</strong></td><td class="num"><strong>{{ 'tax.fr.statement.amount'|trans }}</strong></td><td class="num"><strong>{{ 'tax.fr.statement.carry'|trans }}</strong></td></tr>
     {% for line, carry in form.associateLines %}
-    <tr class="{{ line == 'E' ? 'total' }}"><td>{{ line }}. {{ carry.key|trans }}</td><td class="num">{{ share.euros[line]|number_format(0, ',', ' ') }} €</td><td class="num">{{ 'tax.fr.statement.carry_line'|trans({line: carry.line2044}) }}</td></tr>
+    <tr class="{{ line == 'E' ? 'total' }}"><td>{{ line }}. {{ carry.key|trans }}</td><td class="num">{{ tax.euros(share.euros[line]) }}</td><td class="num">{{ 'tax.fr.statement.carry_line'|trans({line: carry.line2044}) }}</td></tr>
     {% endfor %}
 </table>
 

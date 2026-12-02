@@ -12,7 +12,9 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
  * omnisense/omnisign and the core's Signatures are, a shared
  * ownership's, an owner's, a tenant's and a flatshare's cloud folders
  * (Drive\OwnershipFolders, Drive\MandatorFolders, Drive\LeaseFolders,
- * Drive\FlatshareFolders) only when omnibase/drive is.
+ * Drive\FlatshareFolders) only when omnibase/drive is, the rental income return
+ * (Tax\, Controller\Admin\Organisation\AssociateStatement) only when
+ * omnipack/ledger's tax returns are (Base\Ledger\Tax\TaxFormInterface).
  */
 return function (ContainerConfigurator $configurator) {
 
@@ -41,8 +43,8 @@ return function (ContainerConfigurator $configurator) {
             ...(class_exists('Base\\Ledger\\Service\\Posting') ? [] : [$src.'/Service/Books.php', $src.'/Ledger/', $src.'/Command/BooksUnitsCommand.php', $src.'/Command/OwnershipIncomeCommand.php']),
             // The buildings offered in the bank review: an omnipack/ledger whose review offers dimensions.
             ...(interface_exists('Base\\Ledger\\Dimension\\DimensionChoicesInterface') ? [] : [$src.'/Ledger/BuildingDimensionLabeler.php']),
-            // A return's buttons on its deadline: omnipack/company's documents of a deadline.
-            ...(interface_exists('Base\\Company\\Deadline\\DeadlineDocumentsInterface') ? [] : [$src.'/Tax/France/TaxDeadlineDocuments.php']),
+            // The rental income return: a form of omnipack/ledger's tax returns, from the release that has them.
+            ...(interface_exists('Base\\Ledger\\Tax\\TaxFormInterface') ? [] : [$src.'/Tax/']),
             ...(class_exists('Omnistate\\Omnistate') ? [] : [$src.'/Service/CompanyRecords.php', $src.'/Command/CompanyRefreshCommand.php']),
             // The IRL read from INSEE: omnistate's statistics (omnisense/omnistate with its statistics capability, omnistate/insee).
             ...(interface_exists('Omnistate\\Registry\\StatisticsRegistryInterface') && class_exists('Omnistate\\Insee\\Insee') ? [] : [$src.'/Index/']),
@@ -60,6 +62,8 @@ return function (ContainerConfigurator $configurator) {
 
     if (class_exists('Base\\Admin\\Controller\\AbstractCrudController') && is_dir($src.'/Controller/Admin')) {
         $services->load('Base\\Estate\\Controller\\Admin\\', $src.'/Controller/Admin/')
+            // An associate's statement of the rental income return: with omnipack/ledger's tax returns.
+            ->exclude(interface_exists('Base\\Ledger\\Tax\\TaxFormInterface') ? [] : [$src.'/Controller/Admin/Organisation/AssociateStatement.php'])
             ->tag('controller.service_arguments');
     }
 };

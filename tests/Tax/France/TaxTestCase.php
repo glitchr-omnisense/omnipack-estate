@@ -71,6 +71,7 @@ abstract class TaxTestCase extends TestCase
         $mandate = (new Mandate($this->organisation, new Mandator('Propriétaire'), new \DateTimeImmutable('2024-01-01')))->addUnit($this->units[33]);
 
         $this->records = [
+            Organisation::class => [$this->organisation],
             Building::class => array_values($this->buildings),
             Unit::class => array_values($this->units),
             Ownership::class => [$ownership],

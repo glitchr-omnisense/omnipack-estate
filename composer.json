@@ -65,14 +65,14 @@
     "suggest": {
         "omnibridge/doctrine": "The persistence on Doctrine's ORM (base.persistence: doctrine): the bundle reads and writes through it",
         "omnibridge/eloquent": "The persistence on Illuminate's database (base.persistence: eloquent): the bundle reads and writes through it",
-        "omnipack/ledger": "Rent calls, payments and work invoices posted to the company's books; an agency's management and sale fees; the rental income return's charges read from the books by building (the buildings offered in the bank review from the release with DimensionChoicesInterface)",
+        "omnipack/ledger": "Rent calls, payments and work invoices posted to the company's books; an agency's management and sale fees; the buildings offered in the bank review (from the release with DimensionChoicesInterface); the rental income return, a form of its tax returns (from the release with Tax\\TaxFormInterface)",
         "omnisense/omnitrade": "Rent paid online (omnitrade/stripe: card and SEPA debit)",
         "dompdf/dompdf": "Rent notices, receipts, co-owners' and owners' statements as PDF",
         "omnipack/drive": "A shared ownership's cloud folder, shared with its co-owners; an owner's folder under management; a sale's folder, shared with its seller and buyer; a tenant's folder; each person's space for files shared on upload",
         "omnibank/files": "The owners' payouts as a SEPA credit transfer file (pain.001) for the bank",
         "omnisense/omnisign": "The lease, its inventory and the guarantors' deeds signed electronically (1.2 or later: the mention typed as a statement; with omnisign/docuseal or omnisign/yousign, and omnisense/omnibase's Signatures)",
         "omnistate/insee": "The IRL of a rent revision read from INSEE (with omnisense/omnistate's statistics), its source credited; without it the value is typed by hand",
-        "omnipack/company": "The company's deadlines (the property tax, the general meeting...) on the associates' page: those carrying the organisation's SIREN, and the site's own; from the release with documents of a deadline, the 2072's buttons (« Cerfa 2072 », « Relevés des associés ») on its deadline"
+        "omnipack/company": "The company's deadlines (the property tax, the general meeting...) on the associates' page: those carrying the organisation's SIREN, and the site's own; with omnipack/ledger's tax returns, the 2072's buttons (« CERFA 2072 », « Relevés des associés ») on its deadline"
     },
     "config": {
         "sort-packages": true,

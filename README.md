@@ -13,7 +13,7 @@ expenses, owners' statements, payouts and their SEPA file, the escrow account, t
 With the `transaction` activity, sales for third parties: sale mandates, buyers matched, visits,
 offers, the sale's French steps (compromis, withdrawal period, conditions, acte), the fee at the
 acte with its VAT, the deposit, the seller's and the buyer's spaces. The rental income return of a company at income
-tax - in France the Cerfa 2072-S - worked out from the rents received and the books, by building, with each
+tax - in France the CERFA 2072-S - worked out from the rents received and the books, by building, with each
 associate's statement. Its words on the pages and in the e-mails are French: it was written for French
 residential lettings (the loi du 6 juillet 1989, the IRL revision, the quittance).
 

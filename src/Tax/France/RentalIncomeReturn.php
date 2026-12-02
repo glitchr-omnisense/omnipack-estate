@@ -10,14 +10,16 @@ use Base\Estate\Entity\Mandate;
 use Base\Estate\Entity\Organisation;
 use Base\Estate\Entity\Ownership;
 use Base\Estate\Entity\Payment;
-use Base\Estate\Entity\TaxReturn;
 use Base\Estate\Entity\Unit;
 use Base\Estate\Model\Shares;
 use Base\Estate\Repository\PaymentRepository;
-use Base\Estate\Tax\TaxFormInterface;
 use Base\Ledger\Entity\Book;
 use Base\Ledger\Entity\EntryLine;
+use Base\Ledger\Entity\TaxReturn;
 use Base\Ledger\Repository\EntryLineRepository;
+use Base\Ledger\Tax\TaxFormInterface;
+use Symfony\Component\Translation\TranslatableMessage;
+use Symfony\Contracts\Translation\TranslatableInterface;
 
 /**
  * A year's 2072-S of an organisation (an SCI at income tax), worked out from what estate and the books know, on the
@@ -38,12 +40,14 @@ use Base\Ledger\Repository\EntryLineRepository;
  *   result is explained; the fixed assets of the year (works capitalised: 2135, 231) are listed, never deducted;
  * - the homes that are not the organisation's - in a shared ownership (indivision) or managed for their owner - stay
  *   out, and so do the books' lines carrying their `ownership` or `owner` dimension;
- * - each associate's share of lines A-E, by the shares held on 31 December (frozen with the return once closed).
+ * - each associate's share of lines A-E, by the shares held on 31 December (frozen with the return once closed:
+ *   TaxReturn::$snapshot's `holdings`).
  *
- * Without omnipack/ledger, or without a book, the receipts, line 7, the loans and the typed amounts alone.
+ * Without a book, the receipts, line 7, the loans and the typed amounts alone.
  *
- * The French return of the back office's pages (TaxFormInterface, key "fr.2072"), for an organisation in France;
- * its document is called « Cerfa 2072 ».
+ * A form of omnipack/ledger's tax returns (Base\Ledger\Tax\TaxFormInterface, key "fr.2072", obligation fr.2072):
+ * the book of an organisation in France files it, on the ledger's pages of the book; its document is called
+ * « CERFA 2072 », and the associates' section is linked on its own from the deadline (« Relevés des associés »).
  */
 class RentalIncomeReturn implements TaxFormInterface
 {
@@ -67,20 +71,55 @@ class RentalIncomeReturn implements TaxFormInterface
         return self::KEY;
     }
 
-    /** An organisation in France (an SCI at income tax files it; the others are not told apart here). */
-    public function appliesTo(Organisation $organisation): bool
+    public function obligations(): array
     {
-        return 'FR' === $organisation->getCountry();
+        return [self::KEY];
     }
 
-    public function documentName(): string
+    /** The book of an organisation in France (an SCI at income tax files it; the others are not told apart here). */
+    public function appliesTo(Book $book): bool
     {
-        return 'tax.fr.document';
+        return 'FR' === $this->organisationOf($book)?->getCountry();
+    }
+
+    /** The SIREN of the organisation whose book it is. */
+    public function sirenOf(Book $book): ?string
+    {
+        return $this->organisationOf($book)?->getSiren();
+    }
+
+    /** The organisation whose book it is (Organisation::$bookId), null for a book of no organisation. */
+    public function organisationOf(Book $book): ?Organisation
+    {
+        if (null === $book->getId()) {
+            return null;
+        }
+        $organisation = $this->repositories->of(Organisation::class)->findOneBy(['bookId' => $book->getId()]);
+
+        return $organisation instanceof Organisation ? $organisation : null;
+    }
+
+    public function documentName(): TranslatableInterface
+    {
+        return new TranslatableMessage('tax.fr.document', [], 'estate');
     }
 
     public function templates(): array
     {
-        return ['worksheet' => '@Estate/tax/fr/worksheet.html.twig', 'pdf' => '@Estate/tax/fr/pdf.html.twig', 'statement' => '@Estate/tax/fr/statement.html.twig'];
+        return ['worksheet' => '@Estate/tax/fr/worksheet.html.twig', 'pdf' => '@Estate/tax/fr/pdf.html.twig'];
+    }
+
+    public function sections(): array
+    {
+        return [['fragment' => 'associates', 'label' => new TranslatableMessage('tax.fr.document_statements', [], 'estate'), 'icon' => 'fa-solid fa-user-group']];
+    }
+
+    /** The associates' holdings on 31 December, frozen at the close and read back as long as it stays closed. */
+    public function snapshot(TaxReturn $return): array
+    {
+        $organisation = $this->organisationOf($return->getBook()) ?? throw new \LogicException('The book is no organisation\'s.');
+
+        return ['holdings' => $this->holdings($organisation, $return->getYear())];
     }
 
     public function associateShare(object $figures, int $associateId): ?AssociateShare
@@ -98,9 +137,9 @@ class RentalIncomeReturn implements TaxFormInterface
      * The amounts typed, in cents: the form's input lines only, a column's key as the worksheet gives it ("b12",
      * "u7"), « 1 234,56 », « -50 » or « 1234.5 » read as euros; an empty cell left out.
      */
-    public function overrides(int $year, array $posted): array
+    public function overrides(TaxReturn $return, array $posted): array
     {
-        $form = Form2072::forYear($year);
+        $form = Form2072::forYear($return->getYear());
         $overrides = [];
         foreach ($posted as $line => $columns) {
             if (!\is_array($columns) || !$form->isInput((string) $line)) {
@@ -117,20 +156,39 @@ class RentalIncomeReturn implements TaxFormInterface
         return $overrides;
     }
 
-    /** The organisation's 2072 of $year (TaxReturn), null when nothing was typed nor closed yet. */
+    /** The organisation's 2072 of $year saved in its book (TaxReturn), null when nothing was typed nor closed yet. */
     public function returnOf(Organisation $organisation, int $year): ?TaxReturn
     {
-        $return = $this->repositories->of(TaxReturn::class)->findOneBy(['organisation' => $organisation, 'year' => $year, 'form' => self::KEY]);
+        $book = null === $organisation->getBookId() ? null : $this->repositories->of(Book::class)->find($organisation->getBookId());
+        if (!$book instanceof Book) {
+            return null;
+        }
+        foreach ($this->repositories->of(TaxReturn::class)->findBy(['book' => $book, 'form' => self::KEY]) as $return) {
+            if ($return instanceof TaxReturn && null === $return->getPart() && $return->isCalendarYear() && $return->getYear() === $year) {
+                return $return;
+            }
+        }
 
-        return $return instanceof TaxReturn ? $return : null;
+        return null;
     }
 
-    public function compute(Organisation $organisation, int $year): RentalIncomeFigures
+    /**
+     * The 2072 of a return of the ledger (its book's organisation, the year it closes in, its amounts typed and what
+     * its close froze) - or of an organisation and a year, with the return saved for them if any.
+     */
+    public function compute(TaxReturn|Organisation $return, ?int $year = null): RentalIncomeFigures
     {
+        if ($return instanceof TaxReturn) {
+            $organisation = $this->organisationOf($return->getBook()) ?? throw new \LogicException('The book is no organisation\'s.');
+            $year = $return->getYear();
+        } else {
+            $organisation = $return;
+            $year ??= throw new \InvalidArgumentException('The year of the income is needed.');
+            $return = $this->returnOf($organisation, $year);
+        }
         $form = Form2072::forYear($year);
         $from = new \DateTimeImmutable(sprintf('%04d-01-01', $year));
         $to = new \DateTimeImmutable(sprintf('%04d-12-31', $year));
-        $return = $this->returnOf($organisation, $year);
         $warnings = $form->isExact() ? [] : ['millesime'];
 
         // The buildings and the homes outside any building that are the organisation's, in the order entered: the form's columns.
@@ -216,7 +274,7 @@ class RentalIncomeReturn implements TaxFormInterface
 
         // The books: each line of the year on an account of class 6 or 7 (the result), or 2 (fixed assets).
         $accountingResult = null;
-        $book = null !== $this->entryLines && null !== $organisation->getBookId() && class_exists(Book::class) ? $this->repositories->of(Book::class)->find($organisation->getBookId()) : null;
+        $book = null === $this->entryLines ? null : ($return?->getBook() ?? (null !== $organisation->getBookId() ? $this->repositories->of(Book::class)->find($organisation->getBookId()) : null));
         if ($book instanceof Book) {
             $accountingResult = 0;
             $notCarriedRows = [];
@@ -330,14 +388,14 @@ class RentalIncomeReturn implements TaxFormInterface
             $notCarried, $additions, $capitalised, $accountingResult, [], $interestSource, $return, $chargesReceived, $warnings,
         );
 
-        $holdings = $return?->isClosed() ? ($return->getHoldings() ?? []) : $this->holdings($organisation, $year);
+        $holdings = $return?->isClosed() ? ($return->getSnapshot()['holdings'] ?? []) : $this->holdings($organisation, $year);
 
         return $figures->withAssociates($this->shares($figures, $holdings));
     }
 
     /**
      * The associates of the year and the shares each holds on 31 December - those who left during it with none -,
-     * as TaxReturn::close() freezes them.
+     * as the close freezes them (snapshot()).
      *
      * @return list<array{associate: int, name: string, shares: int, enteredOn: ?string, leftOn: ?string, address: ?string}>
      */

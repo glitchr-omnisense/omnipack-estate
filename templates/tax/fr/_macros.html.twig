@@ -1,0 +1,2 @@
+{# The amounts of the French return in whole euros, one way everywhere - the worksheet, its PDF, the statements: « 1 860 € », « 0 € », « -463 € »; a no-break space before the euro sign, which keeps its own small margin so a PDF reads « 0 € » and not « 0€ » (the sign set right after a lone digit). #}
+{% macro euros(amount) %}{{ amount|number_format(0, ',', ' ') }}&nbsp;<span class="eur">€</span>{% endmacro %}

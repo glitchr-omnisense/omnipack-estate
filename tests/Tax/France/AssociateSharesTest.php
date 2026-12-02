@@ -2,7 +2,7 @@
 
 namespace Tests\Base\Estate\Tax\France;
 
-use Base\Estate\Entity\TaxReturn;
+use Base\Ledger\Entity\TaxReturn;
 use Base\Estate\Tax\France\RentalIncomeReturn;
 use Base\Ledger\Service\Posting;
 
@@ -54,12 +54,12 @@ final class AssociateSharesTest extends TaxTestCase
         $alice = $this->associate('Alice', 'Martin', 50);
         $this->associate('Bruno', 'Petit', 50);
         $service = $this->service();
-        $return = new TaxReturn($this->organisation, 2025, RentalIncomeReturn::KEY);
+        $return = TaxReturn::ofYear($this->book, RentalIncomeReturn::KEY, 2025);
         $this->records[TaxReturn::class] = [$return];
 
-        $return->close($service->holdings($this->organisation, 2025), new \DateTimeImmutable('2026-04-20 10:00'));
+        $return->close($service->snapshot($return), new \DateTimeImmutable('2026-04-20 10:00'));
         self::assertTrue($return->isClosed());
-        self::assertSame([['associate' => $alice->getId(), 'name' => 'Alice Martin', 'shares' => 50, 'enteredOn' => null, 'leftOn' => null, 'address' => null]], array_slice($return->getHoldings(), 0, 1));
+        self::assertSame([['associate' => $alice->getId(), 'name' => 'Alice Martin', 'shares' => 50, 'enteredOn' => null, 'leftOn' => null, 'address' => null]], array_slice($return->getSnapshot()['holdings'], 0, 1));
 
         // Alice sells 40 of her shares to Bruno in 2026: 2025's return keeps its holdings.
         $alice->setShares(10);
@@ -68,7 +68,7 @@ final class AssociateSharesTest extends TaxTestCase
         self::assertTrue($closed->isClosed());
 
         $return->reopen();
-        self::assertNull($return->getHoldings());
+        self::assertNull($return->getSnapshot());
         self::assertSame([10, 50], array_map(fn ($s) => $s->shares, $service->compute($this->organisation, 2025)->associates));
     }
 }

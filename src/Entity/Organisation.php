@@ -52,7 +52,7 @@ class Organisation
     #[ORM\Column(length: 120, nullable: true)]
     private ?string $city = null;
 
-    /** Its country (ISO 3166-1 alpha-2): which tax returns it files (Tax\TaxForms). France unless said otherwise. */
+    /** Its country (ISO 3166-1 alpha-2): which tax returns its book files (Tax\France\RentalIncomeReturn::appliesTo()). France unless said otherwise. */
     #[ORM\Column(length: 2, options: ['default' => 'FR'])]
     private string $country = 'FR';
 

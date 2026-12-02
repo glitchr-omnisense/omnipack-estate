@@ -10,23 +10,23 @@ year, and each associate carries their share onto their own return. estate works
 knows - the rents received, the books, the loans, the associates - as a worksheet to copy into the
 administration's online form, box by box, and gives each associate their statement.
 
-## Countries
+## A form of the ledger's tax returns
 
-The pages are country-neutral; each country's return is a namespace of its own beside `Base\Estate\Tax`:
+The return is one of omnipack/ledger's tax returns ([its documentation](https://github.com/glitchr-studio/omnipack-ledger/blob/main/docs/usage-tax-returns.md)):
+the ledger keeps the concept - `Base\Ledger\Tax\TaxFormInterface`, `TaxForms`, the entity `TaxReturn`
+(`ledger_tax_return`), the pages on the book, the buttons on the deadline - and estate brings the form, its figures
+and its templates. The whole feature needs omnipack/ledger with its tax returns (`Tax\` and the statement's page are
+loaded only then).
 
-- `Base\Estate\Tax\TaxFormInterface` (tag `estate.tax_form`, autoconfigured): a return - its key (`fr.2072`, what
-  `TaxReturn::$form` holds; the country is its prefix), the organisations it applies to, the name its document goes
-  by (a key of the `estate` domain), `compute()`, `holdings()`, `overrides()`, `associateShare()` and the templates
-  drawing it.
-- `Base\Estate\Tax\TaxForms::for(Organisation)`: the return an organisation files, none for a country without one -
-  no button on its page, a 404 on the return's pages.
-- `Organisation::$country` (ISO 3166-1 alpha-2, `FR` by default, « Pays » on the company's screen) decides.
+- The book of an organisation (`Organisation::$bookId`) files it when the organisation is in France
+  (`Organisation::$country`, ISO 3166-1 alpha-2, `FR` by default, « Pays » on the company's screen); any other
+  book: no « Déclarations fiscales » button, a 404 on the return's pages.
+- Its key and obligation are `fr.2072`; the book's company is known by its organisation's SIREN (`sirenOf()`), the
+  book itself carrying none.
 
-Today: France, `Base\Estate\Tax\France`.
+## France: the CERFA 2072-S
 
-## France: the Cerfa 2072-S
-
-`Base\Estate\Tax\France\RentalIncomeReturn` (key `fr.2072`, document « Cerfa 2072 »):
+`Base\Estate\Tax\France\RentalIncomeReturn` (key `fr.2072`, document « CERFA 2072 »):
 
 - **`Form2072`** - the form as data, per millésime (the 2026 one for 2025's income): cadre VII's lines 1 to 23 and
   their formulas (5 = 1+2+3+4; 16 = 6+7+8+9+10+11+12+13-14+15; 18 = 5-16-17; 21 = 18+19-20; 23 = 21+22; 9 bis is part
@@ -53,7 +53,7 @@ Today: France, `Base\Estate\Tax\France`.
   lender's yearly statement); a loan without a building is shared out; no loan giving any: account 6611.
 - **Left out**: the homes of a shared ownership (`Ownership`) and those managed under a mandate running in the
   year - and the books' lines carrying an `ownership` or `owner` dimension.
-- **Typed over a box** (`TaxReturn::$overrides`, line => column => cents): replaces the computed amount, both shown;
+- **Typed over a box** (the ledger's `TaxReturn::$overrides`, line => column => cents): replaces the computed amount, both shown;
   formulas worked out again. Lines 2, 4, 9 bis, 10, 11, 14, 15, 19, 20, 22 are typed only.
 - **The gap** to the accounting result: what is not carried (account, reason, amount, effect) and what is
   carried but not in the books (the rents received, line 7, the loans): the accounting result plus every effect is
@@ -63,25 +63,31 @@ Today: France, `Base\Estate\Tax\France`.
 - **The associates** (`AssociateShare`): the shares held on 31 December (an associate who left during the year
   holds none then; `Associate::$leftOn`), lines A-E by their shares, in cents and in euros, adding up exactly to
   the company's lines. Whoever came in (`since`) or left during the year is flagged « à voir avec
-  l'expert-comptable »: the form gives no rule to share a year out by dates. Closing the return
-  (`TaxReturn::close()`) freezes the holdings; reopening lets them follow the associates again.
+  l'expert-comptable »: the form gives no rule to share a year out by dates. Closing the return freezes the
+  holdings (`snapshot()`: `TaxReturn::$snapshot['holdings']`); reopening lets them follow the associates again.
 
 With omnipack/company, the deadline `france|fr.2072|2025-01-01/2025-12-31` (omnistate/france's, due in May 2026 for
-the income of 2025: the key's period is the income's year) gets the buttons « Cerfa 2072 » and « Relevés des
-associés » (`TaxDeadlineDocuments`), for the organisation carrying its SIREN.
+the income of 2025: the key's period is the income's year) gets the buttons « CERFA 2072 » and « Relevés des
+associés » (the ledger's `TaxDeadlineDocuments`, the second one the worksheet's `#associates` section: `sections()`),
+on the book of the organisation carrying its SIREN.
 
 ## The pages
 
-On the company's CRUD (`OrganisationCrudController`, single-action classes in `Controller\Admin\Organisation`),
-`ROLE_ADMIN` only:
+The ledger's, on the book's CRUD (« Déclarations fiscales », `LEDGER_MANAGE`): `Book\TaxReturn`
+(`/admin/books/{id}/tax-return?form=fr.2072&year=`, `&format=pdf`), `Book\AdjustTaxReturn` (the amounts typed,
+`overrides[line][column]`, « 1 234,56 ») and `Book\CloseTaxReturn` (close, reopen). Estate's templates draw them
+(`@Estate/tax/fr/worksheet.html.twig`, `pdf.html.twig`): page 1, the buildings, the boxes by building and their total
+with each amount's source linked to the general ledger (`?account=&dimension[building]=`), the amounts shared out,
+the gap, the fixed assets, the associates and their statements. Every amount in euros is written one way
+(`_macros.html.twig`: « 1 860 € », « 0 € »).
+
+An associate's statement is estate's own page, on the companies' CRUD (`OrganisationCrudController`), `ROLE_ADMIN`:
 
 | Action | Path | |
 |---|---|---|
-| `taxReturn` | `/admin/organisations/{id}/tax-return?year=` (GET; `&format=pdf`) | the worksheet: page 1, the buildings, the boxes by building and their total with each amount's source linked to the general ledger (`?account=&dimension[building]=`), the amounts shared out, the gap, the fixed assets, the associates and their statements |
-| `adjustTaxReturn` | `…/tax-return/adjust` (POST, `do=save|close|reopen`) | the amounts typed (`overrides[line][column]`, « 1 234,56 »), close, reopen |
-| `associateStatement` | `…/tax-return/statement?year=&associate=` (GET) | an associate's statement, PDF |
+| `associateStatement` | `/admin/organisations/{slug}/tax-return/statement?year=&associate=` (GET) | an associate's statement, PDF (`Receipts::htmlToPdf()`, dompdf; the printable page without it) |
 
-The PDFs go through `Receipts::htmlToPdf()` (dompdf; the printable page without it).
+The worksheet's associates' section links each one (`admin_url()` of the organisation's CRUD, by its slug).
 
 ## The bank review's buildings
 
@@ -92,8 +98,8 @@ axis `unit`, its homes that are in no building (such a home is its own building 
 
 ## Data
 
-- `estate_tax_return` (`TaxReturn`): organisation, year, form, overrides (JSON), holdings (JSON), closed_at;
-  unique (organisation, form, year).
+- The return itself: the ledger's `ledger_tax_return` (book, form `fr.2072`, the year's 1 January → 31 December,
+  overrides, snapshot with the frozen `holdings`, closedAt).
 - `estate_loan` (`Loan`, CRUD « Emprunts », `LoanCrudController`): organisation, building, lender, started_on,
   amount, account, interests (JSON).
 - `estate_organisation.country`, `estate_associate.left_on/address/postcode/city`,

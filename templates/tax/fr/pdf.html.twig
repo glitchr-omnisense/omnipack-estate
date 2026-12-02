@@ -1,6 +1,8 @@
-{# The French return, Cerfa 2072-S, as a printable page (dompdf turns it into a PDF): page 1's boxes, the buildings, cadre VII per building, the associates' shares. #}
+{# The French return, CERFA 2072-S, as a printable page (dompdf turns it into a PDF; omnipack/ledger's Book\TaxReturn page, ?format=pdf): page 1's boxes, the buildings, cadre VII per building, the associates' shares. #}
 {% extends '@Estate/pdf/_document.html.twig' %}
 {% trans_default_domain 'estate' %}
+{% import '@Estate/tax/fr/_macros.html.twig' as tax %}
+{% set organisation = figures.organisation %}
 {% set form = figures.form %}
 {% set euros = figures.euros %}
 {% set title = 'tax.fr.title'|trans({year: year}) %}
@@ -13,13 +15,14 @@
     table.sheet td.num { text-align: right; white-space: nowrap; }
     table.sheet tr.formula td { font-weight: bold; }
     .warn { color: #d0312d; font-size: 9pt; }
+    .eur { padding-left: 1.5pt; }
 </style>
 <h1>{{ 'tax.fr.title'|trans({year: year}) }}</h1>
 {% for warning in figures.warnings %}<p class="warn">{{ ('tax.fr.warning.' ~ warning)|trans({year: year, millesime: form.millesime, previous: form.millesime - 1}) }}</p>{% endfor %}
-{% if figures.closed %}<p class="muted">{{ 'tax.closed'|trans({date: figures.return.closedAt|format_date('long')}) }}</p>{% endif %}
+{% if figures.closed %}<p class="muted">{{ 'tax.closed'|trans({date: tax_return.closedAt|format_date('long')}) }}</p>{% endif %}
 
 <h3>{{ 'tax.fr.page1'|trans }}</h3>
-<table class="sheet">{% for box, key in form.boxKeys %}<tr><td>{{ box }}</td><td>{{ key|trans }}</td><td class="num">{{ euros.boxes[box]|number_format(0, ',', ' ') }} €</td></tr>{% endfor %}</table>
+<table class="sheet">{% for box, key in form.boxKeys %}<tr><td>{{ box }}</td><td>{{ key|trans }}</td><td class="num">{{ tax.euros(euros.boxes[box]) }}</td></tr>{% endfor %}</table>
 
 <h3>{{ 'tax.fr.cadre4'|trans }}</h3>
 <table class="sheet">{% for key, column in figures.columns %}<tr><td>IV-{{ loop.index }}</td><td>{{ column.label }}</td><td>{{ column.address }}</td><td class="num">{{ 'tax.fr.column.premises'|trans }} : {{ column.premises }}</td><td>{{ column.building ? column.building.deductionCode }}</td><td>{{ column.building ? column.building.nature }}</td></tr>{% endfor %}</table>
