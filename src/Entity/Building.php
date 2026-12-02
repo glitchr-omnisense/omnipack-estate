@@ -35,18 +35,15 @@ class Building
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $access = null;
 
-    /**
-     * Its number of premises (locaux) as the 2072 counts them, when it is not the number of its units: line 7's
-     * flat amount is 20 EUR each.
-     */
+    /** Its number of premises as the tax return counts them, when it is not the number of its units. */
     #[ORM\Column(nullable: true)]
     private ?int $premises = null;
 
-    /** The 2072's code of a specific deduction (Borloo, Cosse...: Base\Estate\Tax\Form2072::DEDUCTION_CODES), none without. */
+    /** The tax return's code of a specific deduction the building benefits from, none without. */
     #[ORM\Column(length: 4, nullable: true)]
     private ?string $deductionCode = null;
 
-    /** The 2072's nature of the building: U, R, IR, AP, M, P, AU (Form2072::NATURES). */
+    /** The building's nature as the tax return codes it. */
     #[ORM\Column(length: 4, nullable: true)]
     private ?string $nature = null;
 

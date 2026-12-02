@@ -1,6 +1,6 @@
 <?php
 
-namespace Base\Estate\Tax;
+namespace Base\Estate\Tax\France;
 
 use Base\Estate\Entity\Building;
 use Base\Estate\Entity\Organisation;
@@ -38,7 +38,7 @@ final class RentalIncomeFigures
      * @param list<array{key: string, amount: int, effect: int}>                                                             $additions
      * @param list<array{account: string, label: string, amount: int}>                                                       $capitalised
      * @param list<AssociateShare>                                                                                            $associates
-     * @param list<string>                                                                                                    $warnings   translation keys (tax.warning.<key>)
+     * @param list<string>                                                                                                    $warnings   translation keys (tax.fr.warning.<key>)
      */
     public function __construct(
         public readonly Organisation $organisation,
@@ -150,6 +150,24 @@ final class RentalIncomeFigures
     public function computedResult(): int
     {
         return $this->total(false)['23'];
+    }
+
+    /**
+     * Where each amount comes from, per line and column: an account and the dimension it was read on (the general
+     * ledger filtered on them), the payments, a loan - their amounts added up.
+     *
+     * @return array<string, array<string, list<array{label: string, account: ?string, axis: ?string, value: ?string, amount: int}>>>
+     */
+    public function sources(): array
+    {
+        $sources = [];
+        foreach ($this->details as $detail) {
+            $key = ($detail['account'] ?? $detail['label']).'|'.$detail['axis'].'|'.$detail['value'];
+            $sources[$detail['line']][$detail['column']][$key] ??= ['label' => $detail['account'] ?? $detail['label'], 'account' => $detail['account'], 'axis' => $detail['axis'], 'value' => $detail['value'], 'amount' => 0];
+            $sources[$detail['line']][$detail['column']][$key]['amount'] += $detail['amount'];
+        }
+
+        return array_map(static fn (array $columns) => array_map('array_values', $columns), $sources);
     }
 
     /** The column a building or a unit outside any building is, null when it is none of the return's. */

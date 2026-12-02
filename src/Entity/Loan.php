@@ -7,8 +7,8 @@ use Base\Mapping as ORM;
 /**
  * A loan the organisation took for its buildings (to buy, repair, improve them): its lender, when it started, how
  * much, the building it financed (none: the whole company's, shared out over the buildings), and the interest paid
- * each year as the lender's yearly statement gives it ($interests: year => cents) - what line 17 of the 2072 carries.
- * When no loan gives a year's interest, the books' 6611 stands in for it.
+ * each year as the lender's yearly statement gives it ($interests: year => cents) - what the tax return deducts as
+ * the year's loan interest (the books' interest account standing in for it when no loan gives any).
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'estate_loan')]
@@ -35,7 +35,7 @@ class Loan
     #[ORM\Column]
     private int $amount = 0;
 
-    /** Its account in the books (a 164 sub-account), when it has one. */
+    /** Its account in the books, when it has one. */
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $account = null;
 

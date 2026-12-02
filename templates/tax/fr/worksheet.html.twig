@@ -1,0 +1,165 @@
+{# The French return, Cerfa 2072-S, of a company and a year (Base\Estate\Tax\France, drawn by Controller\Admin\Organisation\TaxReturn): the boxes as rows, the buildings as columns, in euros as the form takes them. #}
+{% extends '@Admin/layout.html.twig' %}
+{% trans_default_domain 'estate' %}
+{% set form = figures.form %}
+{% set closed = figures.closed %}
+{% set euros = figures.euros %}
+{% set cells = figures.sources %}
+
+{% block page_title %}{{ 'tax.fr.title'|trans({year: year}) }}{% endblock %}
+
+{% block content_header %}
+<div class="admin-header">
+    <span class="admin-header-icon"><i class="fa-solid fa-file-invoice"></i></span>
+    <div class="admin-header-titles">
+        <h1>{{ 'tax.fr.title'|trans({year: year}) }}</h1>
+        <div class="admin-header-subtitle">{{ 'tax.fr.subtitle'|trans({company: organisation.legalName ?: organisation.name, form: constant('Base\\Estate\\Tax\\France\\Form2072::FORM'), millesime: form.millesime}) }}</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+{{ include('@Estate/admin/_ownership_style.html.twig') }}
+<style>
+    .estate-tax { max-width: none; }
+    .estate-tax .sheet td, .estate-tax .sheet th { font-size: .9em; }
+    .estate-tax .sheet .lbl { min-width: 22rem; }
+    .estate-tax .sheet tr.formula td { font-weight: 700; background: rgba(0,0,0,.03); }
+    .estate-tax .sheet tr.heading td { font-weight: 700; opacity: .7; padding-top: .9rem; }
+    .estate-tax .sheet input { width: 7.5rem; text-align: right; }
+    .estate-tax .src { display: block; font-size: .78em; opacity: .75; }
+    .estate-tax .typed { color: #b35c00; font-weight: 700; }
+    .estate-tax .muted { opacity: .65; font-size: .85em; }
+</style>
+<div class="estate-own estate-tax">
+    <div class="card">
+        <nav class="periods">{% for y, url in years %}<a href="{{ url }}" {{ y == year ? 'aria-current="true"' }}>{{ y }}</a>{% endfor %}</nav>
+        <p style="margin: .6rem 0 0">{{ 'tax.fr.online'|trans }}</p>
+        {% for warning in figures.warnings %}<p class="is-bad" style="margin: .4rem 0 0"><i class="fa-solid fa-triangle-exclamation"></i> {{ ('tax.fr.warning.' ~ warning)|trans({year: year, millesime: form.millesime, previous: form.millesime - 1}) }}</p>{% endfor %}
+        <p style="margin: .4rem 0 0">{% if closed %}<i class="fa-solid fa-lock"></i> {{ 'tax.closed'|trans({date: figures.return.closedAt|format_date('long')}) }}{% else %}<i class="fa-solid fa-pen"></i> {{ 'tax.open'|trans }}{% endif %}
+            · <a href="{{ pdf }}"><i class="fa-solid fa-file-pdf"></i> {{ 'tax.pdf'|trans }}</a></p>
+    </div>
+
+    <div class="card">
+        <h3>{{ 'tax.fr.page1'|trans }}</h3>
+        <table>
+            {% for box, key in form.boxKeys %}<tr><td>{{ box }}</td><td>{{ key|trans }}</td><td class="num">{{ euros.boxes[box]|number_format(0, ',', ' ') }} €</td></tr>{% endfor %}
+        </table>
+    </div>
+
+    <div class="card" style="overflow-x: auto">
+        <h3>{{ 'tax.fr.cadre4'|trans }}</h3>
+        <table>
+            <thead><tr><th>IV</th><th>{{ 'tax.fr.column.building'|trans }}</th><th>{{ 'tax.fr.column.address'|trans }}</th><th class="num">{{ 'tax.fr.column.premises'|trans }}</th><th>{{ 'tax.fr.column.deduction'|trans }}</th><th>{{ 'tax.fr.column.nature'|trans }}</th></tr></thead>
+            <tbody>{% for key, column in figures.columns %}<tr><td>IV-{{ loop.index }}</td><td>{{ column.label }}</td><td>{{ column.address }}</td><td class="num">{{ column.premises }}</td><td>{{ column.building ? column.building.deductionCode : '' }}</td><td>{{ column.building ? column.building.nature : '' }}</td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+
+    <form method="post" action="{{ adjust }}" class="card" style="overflow-x: auto; display: block">
+        <input type="hidden" name="_token" value="{{ csrf_token(adjust_token) }}">
+        <input type="hidden" name="year" value="{{ year }}">
+        <h3>{{ 'tax.fr.cadre7'|trans }}</h3>
+        {% if not closed %}<p class="muted">{{ 'tax.override.help'|trans }}</p>{% endif %}
+        <table class="sheet">
+            <thead><tr><th>{{ 'tax.fr.column.line'|trans }}</th><th class="lbl"></th>{% for key, column in figures.columns %}<th class="num">IV-{{ loop.index }} · {{ column.label }}</th>{% endfor %}<th class="num">{{ 'tax.fr.column.total'|trans }}</th></tr></thead>
+            <tbody>
+            {% for number, line in form.lines %}
+                {% if number == '1' %}<tr class="heading"><td colspan="{{ figures.columns|length + 3 }}">{{ 'tax.fr.heading.receipts'|trans }}</td></tr>{% endif %}
+                {% if number == '6' %}<tr class="heading"><td colspan="{{ figures.columns|length + 3 }}">{{ 'tax.fr.heading.deductions'|trans }}</td></tr>{% endif %}
+                <tr class="{{ line.kind == 'formula' ? 'formula' }}">
+                    <td>{{ number == '9bis' ? '9 bis' : number }}</td>
+                    <td class="lbl">{{ line.key|trans }}{% if line.kind in ['formula', 'flat'] %} <span class="muted">({{ ('tax.fr.formula.' ~ number)|trans }})</span>{% endif %}</td>
+                    {% for key, column in figures.columns %}
+                        <td class="num">
+                            {% set typed = figures.isOverridden(number, key) %}
+                            {% if line.kind != 'formula' and not closed %}
+                                <input name="overrides[{{ number }}][{{ key }}]" value="{{ typed ? (figures.overrides[number][key] / 100)|number_format(2, ',', ' ') }}" placeholder="{{ euros.columns[key][number]|number_format(0, ',', ' ') }}" inputmode="decimal" aria-label="{{ number }} {{ column.label }}">
+                                {% if typed %}<span class="src">{{ 'tax.override.computed'|trans({amount: figures.computedAmount(number, key)|euros}) }}</span>{% endif %}
+                            {% else %}
+                                <span class="{{ typed ? 'typed' }}">{{ euros.columns[key][number]|number_format(0, ',', ' ') }}</span>
+                                {% if typed %}<span class="src">{{ 'tax.override.computed'|trans({amount: figures.computedAmount(number, key)|euros}) }}</span>{% endif %}
+                            {% endif %}
+                            {% for source in cells[number][key] ?? [] %}<span class="src">{% if ledger_route and source.account %}<a href="{{ path(ledger_route, {book: organisation.bookId, account: source.account, from: year ~ '-01-01', to: year ~ '-12-31'}|merge(source.axis ? {dimension: {(source.axis): source.value}} : {})) }}">{{ source.label }}</a>{% else %}{{ source.label == 'payments' ? 'tax.fr.source.payments'|trans : source.label }}{% endif %} {{ source.amount|euros }}</span>{% endfor %}
+                        </td>
+                    {% endfor %}
+                    <td class="num"><strong>{{ euros.total[number]|number_format(0, ',', ' ') }}</strong></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <p class="muted">{% if figures.interestSource %}{{ ('tax.fr.interest.' ~ figures.interestSource)|trans }} {% endif %}{% if figures.chargesReceived %}{{ 'tax.fr.charges_received'|trans({amount: figures.chargesReceived|euros}) }}{% endif %}</p>
+        <div class="actions">
+            {% if closed %}
+                <button class="btn btn-secondary" name="do" value="reopen"><i class="fa-solid fa-lock-open"></i> {{ 'tax.override.reopen'|trans }}</button>
+            {% else %}
+                <button class="btn btn-primary" name="do" value="save"><i class="fa-solid fa-floppy-disk"></i> {{ 'tax.override.save'|trans }}</button>
+                <button class="btn btn-secondary" name="do" value="close" onclick="return confirm({{ 'tax.override.close_confirm'|trans({year: year})|json_encode }})"><i class="fa-solid fa-lock"></i> {{ 'tax.override.close'|trans }}</button>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if figures.allocations %}
+    <div class="card">
+        <h3>{{ 'tax.fr.allocation.title'|trans }}</h3>
+        <p>{{ 'tax.fr.allocation.lead'|trans }}{% if review %} <a href="{{ review }}">{{ 'tax.fr.allocation.review'|trans }}</a>{% endif %}</p>
+        <table>
+            <tbody>{% for a in figures.allocations %}<tr>
+                <td>{{ a.date ? a.date|format_date('short') }}</td>
+                <td>{{ a.account ?: '' }} {{ a.account ? a.label : 'tax.fr.allocation.loan'|trans({lender: a.label}) }}</td>
+                <td>{{ 'tax.fr.column.line'|trans }} {{ a.line }}</td>
+                <td class="num">{{ a.amount|euros }}</td>
+                <td class="muted">{{ ('tax.fr.allocation.basis.' ~ a.basis)|trans }} : {% for key, share in a.shares %}{{ figures.columns[key].label }} {{ share|euros }}{{ not loop.last ? ' · ' }}{% endfor %}</td>
+            </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h3>{{ 'tax.fr.not_carried.title'|trans }}</h3>
+        {% if figures.accountingResult is null %}
+            <p class="muted">{{ 'tax.fr.not_carried.no_books'|trans }}</p>
+        {% else %}
+        <p class="muted">{{ 'tax.fr.not_carried.lead'|trans }}</p>
+        <table>
+            <thead><tr><th>{{ 'tax.fr.not_carried.account'|trans }}</th><th>{{ 'tax.fr.not_carried.reason_column'|trans }}</th><th class="num">{{ 'tax.fr.not_carried.amount'|trans }}</th><th class="num">{{ 'tax.fr.not_carried.effect'|trans }}</th></tr></thead>
+            <tbody>
+                <tr><td colspan="3"><strong>{{ 'tax.fr.not_carried.accounting_result'|trans({year: year}) }}</strong></td><td class="num"><strong>{{ figures.accountingResult|euros }}</strong></td></tr>
+                {% for row in figures.notCarried %}<tr><td>{{ row.account }} {{ row.label }}</td><td>{{ ('tax.fr.reason.' ~ row.reason)|trans }}</td><td class="num">{{ row.amount|euros }}</td><td class="num">{{ row.effect|euros }}</td></tr>{% endfor %}
+                {% for row in figures.additions %}<tr><td colspan="2">{{ ('tax.fr.addition.' ~ row.key)|trans }}</td><td class="num">{{ row.amount|euros }}</td><td class="num">{{ row.effect|euros }}</td></tr>{% endfor %}
+                <tr><td colspan="3"><strong>{{ 'tax.fr.not_carried.computed_result'|trans }}</strong></td><td class="num"><strong>{{ figures.computedResult|euros }}</strong></td></tr>
+                {% if figures.overrides %}<tr><td colspan="3">{{ 'tax.fr.not_carried.declared_result'|trans }}</td><td class="num">{{ figures.total['23']|euros }}</td></tr>{% endif %}
+            </tbody>
+        </table>
+        {% endif %}
+        {% if figures.capitalised %}
+        <h3 style="margin-top: 1rem">{{ 'tax.fr.capitalised.title'|trans }}</h3>
+        <p class="muted">{{ 'tax.fr.capitalised.lead'|trans }}</p>
+        <table>{% for row in figures.capitalised %}<tr><td>{{ row.account }} {{ row.label }}</td><td class="num">{{ row.amount|euros }}</td></tr>{% endfor %}</table>
+        {% endif %}
+    </div>
+
+    <div class="card" id="associates">
+        <h3>{{ 'tax.fr.cadre9'|trans }}</h3>
+        {% if not figures.associates %}
+            <p>{{ 'tax.fr.associates.none'|trans }}</p>
+        {% else %}
+        <table>
+            <thead><tr><th>{{ 'tax.fr.associates.name'|trans }}</th><th class="num">{{ 'tax.fr.associates.shares'|trans }}</th>{% for line, carry in form.associateLines %}<th class="num" title="{{ carry.key|trans }}">{{ line }}</th>{% endfor %}<th></th></tr></thead>
+            <tbody>
+            {% for share in figures.associates %}
+                <tr>
+                    <td>{{ share.name }}{% if share.toCheck %} <i class="fa-solid fa-triangle-exclamation is-bad" title="{{ 'tax.fr.associates.to_check'|trans }}"></i>{% endif %}
+                        {% if share.enteredOn and share.enteredOn|date('Y') == year %}<span class="src">{{ 'tax.fr.associates.entered'|trans({date: share.enteredOn|format_date('short')}) }}</span>{% endif %}
+                        {% if share.leftOn %}<span class="src">{{ 'tax.fr.associates.left'|trans({date: share.leftOn|format_date('short')}) }}</span>{% endif %}</td>
+                    <td class="num">{{ share.shares }} / {{ share.totalShares }}</td>
+                    {% for line in share.euros|keys %}<td class="num">{{ share.euros[line]|number_format(0, ',', ' ') }}</td>{% endfor %}
+                    <td><a href="{{ statement }}&amp;associate={{ share.associateId }}"><i class="fa-solid fa-file-pdf"></i> {{ 'tax.fr.associates.statement'|trans }}</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if figures.associates|filter(s => s.toCheck)|length %}<p class="is-bad"><i class="fa-solid fa-triangle-exclamation"></i> {{ 'tax.fr.associates.to_check'|trans }}</p>{% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

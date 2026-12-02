@@ -2,11 +2,11 @@
 
 namespace Base\Estate\Entity;
 
-use Base\Estate\Tax\Form2072;
 use Base\Mapping as ORM;
 
 /**
- * An organisation's return of a year's rental income (the 2072-S, Base\Estate\Tax): what the books do not say -
+ * An organisation's return of a year's rental income on a form ($form, the key of a Tax\TaxFormInterface such as
+ * "<country>.<form>": the country is its prefix): what the books do not say -
  * the amounts typed over a computed box ($overrides: line => column => cents, a column being a building, "b<id>", or
  * a unit outside any building, "u<id>") - and, once closed, the associates' holdings on 31 December frozen
  * ($holdings), so a share sold afterwards does not change the statements already given. Reopened, the holdings
@@ -14,7 +14,7 @@ use Base\Mapping as ORM;
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'estate_tax_return')]
-#[ORM\UniqueConstraint(name: 'estate_tax_return_year', columns: ['organisation_id', 'year'])]
+#[ORM\UniqueConstraint(name: 'estate_tax_return_year', columns: ['organisation_id', 'form', 'year'])]
 class TaxReturn
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
@@ -24,12 +24,13 @@ class TaxReturn
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private Organisation $organisation;
 
-    /** The year of the income (2025 for the return filed in May 2026). */
+    /** The year of the income (not the year it is filed in). */
     #[ORM\Column]
     private int $year;
 
-    #[ORM\Column(length: 16)]
-    private string $form = Form2072::FORM;
+    /** The form's key (Tax\TaxFormInterface::key()). */
+    #[ORM\Column(length: 32)]
+    private string $form;
 
     /** @var array<string, array<string, int>> line => column => cents */
     #[ORM\Column(type: 'json')]
@@ -42,10 +43,11 @@ class TaxReturn
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $closedAt = null;
 
-    public function __construct(Organisation $organisation, int $year)
+    public function __construct(Organisation $organisation, int $year, string $form)
     {
         $this->organisation = $organisation;
         $this->year = $year;
+        $this->form = $form;
     }
 
     public function __toString(): string { return $this->form.' '.$this->year; }
@@ -53,7 +55,9 @@ class TaxReturn
     public function getOrganisation(): Organisation { return $this->organisation; }
     public function getYear(): int { return $this->year; }
     public function getForm(): string { return $this->form; }
-    public function setForm(string $form): self { $this->form = $form; return $this; }
+
+    /** The country of its form: the key's prefix ("fr"). */
+    public function getCountry(): string { return strtoupper(strstr($this->form, '.', true) ?: $this->form); }
 
     /** @return array<string, array<string, int>> line => column => cents */
     public function getOverrides(): array { return $this->overrides; }

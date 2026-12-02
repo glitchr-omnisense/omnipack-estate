@@ -1,6 +1,6 @@
 <?php
 
-namespace Base\Estate\Tax;
+namespace Base\Estate\Tax\France;
 
 /**
  * The French return 2072-S-SD of a property company not liable to corporate tax (SCI à l'IR), as pure data: the
@@ -11,7 +11,7 @@ namespace Base\Estate\Tax;
  *
  * A millésime is the form published in the spring of year N+1 for the income of year N: the 2026 one is for 2025.
  * The latest one known stands for a year whose own is not published yet (isExact() false: the worksheet says so).
- * The labels are translation keys of the `estate` domain (tax.line.<n>, tax.box.<R>, tax.associate.<A>...).
+ * The labels are translation keys of the `estate` domain (tax.fr.line.<n>, tax.fr.box.<R>, tax.fr.associate.<A>...).
  */
 final class Form2072
 {
@@ -21,7 +21,7 @@ final class Form2072
     /** Line 7: the flat amount of the management costs not deducted for their real amount, per premises (cents). */
     public const FLAT_PER_PREMISES = 2000;
 
-    /** What an account not carried onto a line is (the "not carried" list's reasons, tax.reason.<key>). */
+    /** What an account not carried onto a line is (the "not carried" list's reasons, tax.fr.reason.<key>). */
     public const RENTS = 'rents';
     public const RECOVERED_CHARGES = 'recovered_charges';
     public const RECOVERABLE = 'recoverable';
@@ -144,7 +144,7 @@ final class Form2072
                 'kind' => $line[0],
                 'formula' => 'formula' === $line[0] ? $line[1] : [],
                 'of' => 'detail' === $line[0] ? $line[1] : null,
-                'key' => 'tax.line.'.$number,
+                'key' => 'tax.fr.line.'.$number,
             ];
         }
 
@@ -240,7 +240,7 @@ final class Form2072
     /** @return array<string, string> box => the translation key of its label */
     public function boxKeys(): array
     {
-        return array_combine(array_keys(self::BOXES), array_map(static fn (string $box) => 'tax.box.'.$box, array_keys(self::BOXES)));
+        return array_combine(array_keys(self::BOXES), array_map(static fn (string $box) => 'tax.fr.box.'.$box, array_keys(self::BOXES)));
     }
 
     /**
@@ -270,7 +270,7 @@ final class Form2072
     {
         $lines = [];
         foreach (self::ASSOCIATE_LINES as $line => [, $line2044, $case]) {
-            $lines[$line] = ['key' => 'tax.associate.'.$line, 'line2044' => $line2044, 'case2044' => $case];
+            $lines[$line] = ['key' => 'tax.fr.associate.'.$line, 'line2044' => $line2044, 'case2044' => $case];
         }
 
         return $lines;

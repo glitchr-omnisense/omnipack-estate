@@ -1,6 +1,6 @@
 <?php
 
-namespace Base\Estate\Tax;
+namespace Base\Estate\Tax\France;
 
 use Base\Database\Repository\Repositories;
 use Base\Estate\Entity\Associate;
@@ -14,6 +14,7 @@ use Base\Estate\Entity\TaxReturn;
 use Base\Estate\Entity\Unit;
 use Base\Estate\Model\Shares;
 use Base\Estate\Repository\PaymentRepository;
+use Base\Estate\Tax\TaxFormInterface;
 use Base\Ledger\Entity\Book;
 use Base\Ledger\Entity\EntryLine;
 use Base\Ledger\Repository\EntryLineRepository;
@@ -40,9 +41,14 @@ use Base\Ledger\Repository\EntryLineRepository;
  * - each associate's share of lines A-E, by the shares held on 31 December (frozen with the return once closed).
  *
  * Without omnipack/ledger, or without a book, the receipts, line 7, the loans and the typed amounts alone.
+ *
+ * The French return of the back office's pages (TaxFormInterface, key "fr.2072"), for an organisation in France;
+ * its document is called « Cerfa 2072 ».
  */
-class RentalIncomeReturn
+class RentalIncomeReturn implements TaxFormInterface
 {
+    public const KEY = 'fr.2072';
+
     /** Account classes of cash: a rent posted against them was received. */
     private const CASH = ['51', '53'];
 
@@ -56,10 +62,65 @@ class RentalIncomeReturn
     ) {
     }
 
-    /** The organisation's return of $year (TaxReturn), null when nothing was typed nor closed yet. */
+    public function key(): string
+    {
+        return self::KEY;
+    }
+
+    /** An organisation in France (an SCI at income tax files it; the others are not told apart here). */
+    public function appliesTo(Organisation $organisation): bool
+    {
+        return 'FR' === $organisation->getCountry();
+    }
+
+    public function documentName(): string
+    {
+        return 'tax.fr.document';
+    }
+
+    public function templates(): array
+    {
+        return ['worksheet' => '@Estate/tax/fr/worksheet.html.twig', 'pdf' => '@Estate/tax/fr/pdf.html.twig', 'statement' => '@Estate/tax/fr/statement.html.twig'];
+    }
+
+    public function associateShare(object $figures, int $associateId): ?AssociateShare
+    {
+        foreach ($figures instanceof RentalIncomeFigures ? $figures->associates : [] as $share) {
+            if ($share->associateId === $associateId) {
+                return $share;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The amounts typed, in cents: the form's input lines only, a column's key as the worksheet gives it ("b12",
+     * "u7"), « 1 234,56 », « -50 » or « 1234.5 » read as euros; an empty cell left out.
+     */
+    public function overrides(int $year, array $posted): array
+    {
+        $form = Form2072::forYear($year);
+        $overrides = [];
+        foreach ($posted as $line => $columns) {
+            if (!\is_array($columns) || !$form->isInput((string) $line)) {
+                continue;
+            }
+            foreach ($columns as $column => $value) {
+                $cents = self::cents($value);
+                if (null !== $cents && preg_match('/^[bu]\d+$/', (string) $column)) {
+                    $overrides[(string) $line][(string) $column] = $cents;
+                }
+            }
+        }
+
+        return $overrides;
+    }
+
+    /** The organisation's 2072 of $year (TaxReturn), null when nothing was typed nor closed yet. */
     public function returnOf(Organisation $organisation, int $year): ?TaxReturn
     {
-        $return = $this->repositories->of(TaxReturn::class)->findOneBy(['organisation' => $organisation, 'year' => $year]);
+        $return = $this->repositories->of(TaxReturn::class)->findOneBy(['organisation' => $organisation, 'year' => $year, 'form' => self::KEY]);
 
         return $return instanceof TaxReturn ? $return : null;
     }
@@ -432,6 +493,16 @@ class RentalIncomeReturn
         }
 
         return false;
+    }
+
+    private static function cents(mixed $value): ?int
+    {
+        $value = preg_replace('/[\s\x{00A0}\x{202F}€]/u', '', \is_scalar($value) ? (string) $value : '') ?? '';
+        if ('' === $value || !preg_match('/^(-?)(\d+(?:[.,]\d{3})*|\d*)(?:[.,](\d{1,2}))?$/', $value, $m) || ('' === $m[2] && !isset($m[3]))) {
+            return null;
+        }
+
+        return ('-' === $m[1] ? -1 : 1) * ((int) str_replace([',', '.'], '', $m[2]) * 100 + (int) str_pad($m[3] ?? '0', 2, '0'));
     }
 
     /**

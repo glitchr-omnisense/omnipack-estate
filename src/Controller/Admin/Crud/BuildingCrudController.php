@@ -21,6 +21,9 @@ class BuildingCrudController extends AbstractEstateCrudController
         yield TextField::new('address', 'Adresse')->setColumns(6);
         yield TextField::new('postcode', 'Code postal')->setColumns(2);
         yield TextField::new('city', 'Ville')->setColumns(4);
+        yield IntegerField::new('premises', 'Nombre de locaux (déclaration)')->setRequired(false)->setColumns(4)->hideOnIndex()->setHelp('Vide : le nombre de ses biens. À renseigner quand la déclaration fiscale en compte un autre (une cave louée à part...).');
+        yield TextField::new('nature', 'Nature (code de la déclaration)')->setRequired(false)->setColumns(4)->hideOnIndex()->setHelp('Le code de la déclaration fiscale, par exemple IR (immeuble de rapport), AP (appartement), M (maison), P (parking).');
+        yield TextField::new('deductionCode', 'Déduction spécifique (code)')->setRequired(false)->setColumns(4)->hideOnIndex()->setHelp('Le code d\'un dispositif de déduction spécifique, vide sans.');
         yield TextareaField::new('access', 'Accès (digicode, clés)')->setRequired(false)->setColumns(12)->hideOnIndex()->setHelp('Donné aux artisans envoyés sur place, jamais sur le site public.');
     }
 }

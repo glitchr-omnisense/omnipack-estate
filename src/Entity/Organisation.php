@@ -52,6 +52,10 @@ class Organisation
     #[ORM\Column(length: 120, nullable: true)]
     private ?string $city = null;
 
+    /** Its country (ISO 3166-1 alpha-2): which tax returns it files (Tax\TaxForms). France unless said otherwise. */
+    #[ORM\Column(length: 2, options: ['default' => 'FR'])]
+    private string $country = 'FR';
+
     #[ORM\Column(length: 180, nullable: true)]
     #[Assert\Email]
     private ?string $email = null;
@@ -105,6 +109,8 @@ class Organisation
     public function setPostcode(?string $postcode): self { $this->postcode = $postcode; return $this; }
     public function getCity(): ?string { return $this->city; }
     public function setCity(?string $city): self { $this->city = $city; return $this; }
+    public function getCountry(): string { return $this->country; }
+    public function setCountry(?string $country): self { $this->country = strtoupper(trim((string) $country)) ?: 'FR'; return $this; }
     public function getEmail(): ?string { return $this->email; }
     public function setEmail(?string $email): self { $this->email = $email; return $this; }
     public function getPhone(): ?string { return $this->phone; }

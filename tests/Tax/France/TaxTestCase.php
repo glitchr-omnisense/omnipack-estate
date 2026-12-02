@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Base\Estate\Tax;
+namespace Tests\Base\Estate\Tax\France;
 
 use Base\Estate\Entity\Associate;
 use Base\Estate\Entity\Building;
@@ -14,7 +14,7 @@ use Base\Estate\Entity\RentCall;
 use Base\Estate\Entity\Unit;
 use Base\Estate\Enum\PaymentMethod;
 use Base\Estate\Repository\PaymentRepository;
-use Base\Estate\Tax\RentalIncomeReturn;
+use Base\Estate\Tax\France\RentalIncomeReturn;
 use Base\Ledger\Entity\Account;
 use Base\Ledger\Entity\Book;
 use Base\Ledger\Entity\Entry;

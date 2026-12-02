@@ -1,8 +1,9 @@
 <?php
 
-namespace Tests\Base\Estate\Tax;
+namespace Tests\Base\Estate\Tax\France;
 
 use Base\Estate\Entity\TaxReturn;
+use Base\Estate\Tax\France\RentalIncomeReturn;
 use Base\Ledger\Service\Posting;
 
 /**
@@ -53,7 +54,7 @@ final class AssociateSharesTest extends TaxTestCase
         $alice = $this->associate('Alice', 'Martin', 50);
         $this->associate('Bruno', 'Petit', 50);
         $service = $this->service();
-        $return = new TaxReturn($this->organisation, 2025);
+        $return = new TaxReturn($this->organisation, 2025, RentalIncomeReturn::KEY);
         $this->records[TaxReturn::class] = [$return];
 
         $return->close($service->holdings($this->organisation, 2025), new \DateTimeImmutable('2026-04-20 10:00'));

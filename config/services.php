@@ -31,9 +31,18 @@ return function (ContainerConfigurator $configurator) {
             $src.'/Enum/',
             $src.'/Model/',
             $src.'/Exception/',
+            // The returns' figures and forms: values, not services (Tax\France\RentalIncomeReturn is).
+            $src.'/Tax/France/Form2072.php',
+            $src.'/Tax/France/RentalIncomeFigures.php',
+            $src.'/Tax/France/AssociateShare.php',
+            $src.'/Tax/France/ChargeAllocation.php',
             $src.'/Controller/Admin/',
             $src.'/EstateBundle.php',
             ...(class_exists('Base\\Ledger\\Service\\Posting') ? [] : [$src.'/Service/Books.php', $src.'/Ledger/', $src.'/Command/BooksUnitsCommand.php', $src.'/Command/OwnershipIncomeCommand.php']),
+            // The buildings offered in the bank review: an omnipack/ledger whose review offers dimensions.
+            ...(interface_exists('Base\\Ledger\\Dimension\\DimensionChoicesInterface') ? [] : [$src.'/Ledger/BuildingDimensionLabeler.php']),
+            // A return's buttons on its deadline: omnipack/company's documents of a deadline.
+            ...(interface_exists('Base\\Company\\Deadline\\DeadlineDocumentsInterface') ? [] : [$src.'/Tax/France/TaxDeadlineDocuments.php']),
             ...(class_exists('Omnistate\\Omnistate') ? [] : [$src.'/Service/CompanyRecords.php', $src.'/Command/CompanyRefreshCommand.php']),
             // The IRL read from INSEE: omnistate's statistics (omnisense/omnistate with its statistics capability, omnistate/insee).
             ...(interface_exists('Omnistate\\Registry\\StatisticsRegistryInterface') && class_exists('Omnistate\\Insee\\Insee') ? [] : [$src.'/Index/']),

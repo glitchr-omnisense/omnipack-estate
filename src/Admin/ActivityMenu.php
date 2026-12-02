@@ -10,6 +10,7 @@ use Base\Estate\Entity\Contractor;
 use Base\Estate\Entity\Document;
 use Base\Estate\Entity\Lease;
 use Base\Estate\Entity\LeaseParty;
+use Base\Estate\Entity\Loan;
 use Base\Estate\Entity\Mandate;
 use Base\Estate\Entity\MandateExpense;
 use Base\Estate\Entity\MandateFee;
@@ -44,7 +45,7 @@ use Base\Estate\Service\Activities;
  *
  * Tenants, leases, rents, works and contractors (and their dashboard cards)
  * belong to the activities that let homes: assets, ownership, management;
- * the associates to assets; the shared ownerships - their shares, shared
+ * the associates and the loans to assets; the shared ownerships - their shares, shared
  * invoices, calls for funds, statements and their dashboard card - to
  * ownership; the owners under management - their mandates, the expenses
  * charged to them, their payouts, statements and dashboard card - to
@@ -68,6 +69,7 @@ class ActivityMenu
         Notice::class => Activity::RENTAL,
         Document::class => Activity::RENTAL,
         Associate::class => [Activity::ASSETS],
+        Loan::class => [Activity::ASSETS],
         Ownership::class => [Activity::OWNERSHIP],
         OwnershipShare::class => [Activity::OWNERSHIP],
         OwnershipInvoice::class => [Activity::OWNERSHIP],

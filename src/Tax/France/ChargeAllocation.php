@@ -1,6 +1,6 @@
 <?php
 
-namespace Base\Estate\Tax;
+namespace Base\Estate\Tax\France;
 
 use Base\Estate\Model\Shares;
 

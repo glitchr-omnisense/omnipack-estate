@@ -36,7 +36,7 @@ abstract class AbstractEstateCrudController extends AbstractCrudController
         'OwnershipInvoice' => ['Facture partagée', 'Factures partagées'], 'OwnershipCall' => ['Appel de fonds', 'Appels de fonds'],
         'Mandator' => ['Propriétaire', 'Propriétaires'], 'Mandate' => ['Mandat de gestion', 'Mandats de gestion'],
         'MandateExpense' => ['Dépense pour un propriétaire', 'Dépenses des propriétaires'], 'MandatePayout' => ['Reversement', 'Reversements aux propriétaires'],
-        'SaleMandate' => ['Mandat de vente', 'Mandats de vente'], 'Buyer' => ['Acquéreur', 'Acquéreurs'], 'Visit' => ['Visite', 'Visites'], 'Offer' => ['Offre d\'achat', 'Offres d\'achat'],
+        'Loan' => ['Emprunt', 'Emprunts'], 'SaleMandate' => ['Mandat de vente', 'Mandats de vente'], 'Buyer' => ['Acquéreur', 'Acquéreurs'], 'Visit' => ['Visite', 'Visites'], 'Offer' => ['Offre d\'achat', 'Offres d\'achat'],
     ];
 
     public function configureCrud(Crud $crud): Crud

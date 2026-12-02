@@ -1,11 +1,12 @@
 <?php
 
-namespace Tests\Base\Estate\Tax;
+namespace Tests\Base\Estate\Tax\France;
 
 use Base\Estate\Entity\Loan;
 use Base\Estate\Entity\TaxReturn;
-use Base\Estate\Tax\ChargeAllocation;
-use Base\Estate\Tax\Form2072;
+use Base\Estate\Tax\France\RentalIncomeReturn;
+use Base\Estate\Tax\France\ChargeAllocation;
+use Base\Estate\Tax\France\Form2072;
 use Base\Ledger\Service\Posting;
 
 /**
@@ -147,7 +148,7 @@ final class RentalIncomeReturnTest extends TaxTestCase
 
     public function testTheAmountsTypedOverABox(): void
     {
-        $return = (new TaxReturn($this->organisation, 2025))->setOverrides(['9' => ['b1' => 500000, 'b2' => null], '16' => ['b1' => 1]]);
+        $return = (new TaxReturn($this->organisation, 2025, RentalIncomeReturn::KEY))->setOverrides(['9' => ['b1' => 500000, 'b2' => null], '16' => ['b1' => 1]]);
         $this->records[TaxReturn::class] = [$return];
         $figures = $this->service()->compute($this->organisation, 2025);
 

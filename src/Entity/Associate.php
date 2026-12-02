@@ -52,7 +52,7 @@ class Associate
     #[ORM\Column(type: 'date_immutable', nullable: true)]
     private ?\DateTimeImmutable $leftOn = null;
 
-    /** Their own address (the statement of their share of the income is sent there; cadre IX of the 2072). */
+    /** Their own address (the tax return and the statement of their share of the income name it). */
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $address = null;
 

@@ -40,6 +40,10 @@ class AssociateCrudController extends AbstractEstateCrudController
         yield IntegerField::new('shares', 'Parts')->setColumns(2);
         yield $this->enum('quality', 'Qualité', AssociateQuality::class, fn (AssociateQuality $q) => AssociateQuality::MANAGER === $q ? 'Gérant·e' : 'Associé·e')->setColumns(2);
         yield DateField::new('since', 'Depuis')->setRequired(false)->setColumns(3)->hideOnIndex();
+        yield DateField::new('leftOn', 'Sorti·e le')->setRequired(false)->setColumns(3)->hideOnIndex()->setHelp('Parts cédées : à partir de ce jour, plus aucune.');
+        yield TextField::new('address', 'Adresse')->setRequired(false)->setColumns(6)->hideOnIndex();
+        yield TextField::new('postcode', 'Code postal')->setRequired(false)->setColumns(2)->hideOnIndex();
+        yield TextField::new('city', 'Ville')->setRequired(false)->setColumns(4)->hideOnIndex();
         yield BooleanField::new('public', 'Sur le site')->setColumns(3)->setHelp('Montré·e sur la page « La société » : seulement avec son accord.');
         yield ImageField::new('portrait', 'Portrait')->setColumns(4)->hideOnIndex()->setRequired(false);
         yield TextareaField::new('bio', 'Quelques mots (site public)')->setRequired(false)->setColumns(8)->hideOnIndex();

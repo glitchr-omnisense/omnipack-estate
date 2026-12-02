@@ -1,0 +1,29 @@
+{# An associate's statement of the French return, Cerfa 2072-S (Controller\Admin\Organisation\AssociateStatement): their lines A-E and where they go on the 2044, then the 2042. #}
+{% extends '@Estate/pdf/_document.html.twig' %}
+{% trans_default_domain 'estate' %}
+{% set form = figures.form %}
+{% set title = 'tax.fr.statement.title'|trans({year: year}) ~ ' - ' ~ share.name %}
+{% block recipient %}<strong>{{ share.name }}</strong>{% if share.address %}<br>{{ share.address }}{% endif %}{% endblock %}
+{% block document %}
+<h1>{{ 'tax.fr.statement.title'|trans({year: year}) }}</h1>
+<div class="ref">{{ 'tax.fr.statement.lead'|trans }}</div>
+
+<table class="amounts">
+    <tr><td>{{ 'tax.fr.statement.company'|trans }}</td><td class="num">{{ organisation.legalName ?: organisation.name }}{% if organisation.legalForm %} ({{ organisation.legalForm }}){% endif %}{% if organisation.siren %}, SIREN {{ organisation.siren }}{% endif %}<br>{{ organisation.fullAddress }}</td></tr>
+    <tr><td>{{ 'tax.fr.statement.associate'|trans }}</td><td class="num">{{ share.name }}{% if share.address %}<br>{{ share.address }}{% endif %}</td></tr>
+    <tr><td colspan="2">{{ 'tax.fr.statement.shares'|trans({shares: share.shares, total: share.totalShares, year: year, rate: (share.rate * 100)|number_format(2, ',', ' ') ~ ' %'}) }}</td></tr>
+</table>
+
+<table class="amounts">
+    <tr><td><strong>{{ 'tax.fr.statement.line'|trans }}</strong></td><td class="num"><strong>{{ 'tax.fr.statement.amount'|trans }}</strong></td><td class="num"><strong>{{ 'tax.fr.statement.carry'|trans }}</strong></td></tr>
+    {% for line, carry in form.associateLines %}
+    <tr class="{{ line == 'E' ? 'total' }}"><td>{{ line }}. {{ carry.key|trans }}</td><td class="num">{{ share.euros[line]|number_format(0, ',', ' ') }} €</td><td class="num">{{ 'tax.fr.statement.carry_line'|trans({line: carry.line2044}) }}</td></tr>
+    {% endfor %}
+</table>
+
+<p>{{ 'tax.fr.statement.then_2042'|trans }}</p>
+<p class="note">{{ 'tax.fr.statement.loan_note'|trans }}</p>
+{% if share.toCheck %}<p class="note"><strong>{{ 'tax.fr.statement.to_check'|trans({year: year}) }}</strong></p>{% endif %}
+{% if figures.columns %}<p class="note">{{ 'tax.fr.statement.building_list'|trans }} : {{ figures.columns|map(c => c.label ~ (c.address ? ' (' ~ c.address ~ ')' : ''))|join(' · ') }}</p>{% endif %}
+<p class="sign">{{ 'tax.fr.statement.signature'|trans }}, {{ organisation.legalName ?: organisation.name }}, {{ 'now'|format_date('long') }}</p>
+{% endblock %}
