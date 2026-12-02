@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+The rental income return of a company at income tax, country by country - France's Cerfa 2072-S first - worked
+out from the rents received and the books, by building, with each associate's statement
+([The rental income return](docs/usage-tax-return.md)).
+
+- `Base\Estate\Tax\TaxFormInterface` (tag `estate.tax_form`) and `Base\Estate\Tax\TaxForms::for(Organisation)`: the
+  return a company files, from its country (`Organisation::$country`, `FR` by default). The pages
+  `Controller\Admin\Organisation\{TaxReturn, AdjustTaxReturn, AssociateStatement}` (`#[CrudAction]` on the companies'
+  CRUD, `ROLE_ADMIN`) know no form: the worksheet with the source of each amount linked to the general ledger, the
+  amounts typed over a box, close (the associates' holdings frozen) and reopen, the PDFs; a company whose country has
+  no return gets no button and a 404.
+- `Base\Estate\Tax\France`: `Form2072` (the boxes per millésime, the accounts feeding each line, the longest prefix
+  deciding), `RentalIncomeReturn` (key `fr.2072`, « Cerfa 2072 »: the cash basis, the charges by `building` or
+  `unit` dimension, those naming no building shared out pro rata of the rents - `ChargeAllocation` -, 20 € per
+  premises, the loans' interest or 6611, the homes of a shared ownership or under a mandate left out, what is not
+  carried and its effect on the result), `RentalIncomeFigures`, `AssociateShare` (lines A-E on 31 December, an
+  associate who came in or left during the year flagged), `TaxDeadlineDocuments` (with omnipack/company's
+  documents of a deadline: « Cerfa 2072 » and « Relevés des associés » on the deadline `france|fr.2072|<period>`).
+- `Entity\TaxReturn` (`estate_tax_return`) and `Entity\Loan` (`estate_loan`, « Emprunts », `LoanCrudController`: the
+  interest paid each year). `Organisation::$country`; `Associate::$leftOn`, `$address`, `$postcode`, `$city`;
+  `Building::$premises`, `$deductionCode`, `$nature` - on their screens. The site generates the migration.
+- `Ledger\BuildingDimensionLabeler`: the bank review offers the company's buildings (axis `building`, `dimension.
+  building` in the `ledger` domain estate now ships) and its homes in no building (axis `unit`) - with an
+  omnipack/ledger offering dimensions (`DimensionChoicesInterface`).
+- `PaymentRepository::receivedBetween()`. `omnipack/admin` `^2.2` (`#[CrudAction]` classes).
+
 ## 2.2.0
 
 Doctrine is the site's choice: the bundle requires no Doctrine package and runs on omnibridge/eloquent as on

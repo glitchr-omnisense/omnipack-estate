@@ -56,6 +56,8 @@ from what they are to the organisation, never from a role stored on the account.
 - [Sales for third parties](usage-transaction.md): sellers, sale mandates, buyers matched,
   visits, offers, the sale's French steps and the withdrawal period, the fee at the acte with its
   VAT, the deposit, the seller's and the buyer's spaces and folder, and how it is kept in the books.
+- [The rental income return](usage-tax-return.md): the French Cerfa 2072-S worked out from the rents received
+  and the books, by building, the associates' shares and statements, the loans; country-neutral pages.
 - [Works, documents and messages](usage-works.md): work orders, files, the tenants' messages,
   notices.
 - [Plans, stories and works](usage-plans-stories.md): a home's rooms and surfaces drawn for its

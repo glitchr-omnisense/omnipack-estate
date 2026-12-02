@@ -43,7 +43,8 @@ answer for one item.
 
 | CRUD | Slug | Actions of its own |
 |---|---|---|
-| `OrganisationCrudController` | `organisations` | **Lire les registres** (with omnisense/omnistate) |
+| `OrganisationCrudController` | `organisations` | **Lire les registres** (with omnisense/omnistate); **Revenus locatifs (déclaration)**: the return of its country ([The rental income return](usage-tax-return.md)) |
+| `LoanCrudController` | `loans` | the interest paid each year |
 | `MemberCrudController` | `members` | **Inviter** |
 | `AssociateCrudController` | `associates` | **Inviter** |
 | `BuildingCrudController` | `buildings` | |

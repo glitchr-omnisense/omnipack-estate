@@ -12,7 +12,9 @@ owners and their mandates, rents collected to the owners' accounts, the agency's
 expenses, owners' statements, payouts and their SEPA file, the escrow account, the owner's space.
 With the `transaction` activity, sales for third parties: sale mandates, buyers matched, visits,
 offers, the sale's French steps (compromis, withdrawal period, conditions, acte), the fee at the
-acte with its VAT, the deposit, the seller's and the buyer's spaces. Its words on the pages and in the e-mails are French: it was written for French
+acte with its VAT, the deposit, the seller's and the buyer's spaces. The rental income return of a company at income
+tax - in France the Cerfa 2072-S - worked out from the rents received and the books, by building, with each
+associate's statement. Its words on the pages and in the e-mails are French: it was written for French
 residential lettings (the loi du 6 juillet 1989, the IRL revision, the quittance).
 
 Nobody signs up: the management invites an associate, a tenant, a contractor or a member of its
@@ -68,7 +70,7 @@ doctrine/orm and doctrine/doctrine-bundle itself).
 The manual is in [docs/](docs/index.md): [installation](docs/installation.md),
 [organisations, homes and leases](docs/concepts.md), [rents](docs/usage-rents.md),
 [shared ownership](docs/usage-ownership.md), [property management](docs/usage-management.md),
-[sales](docs/usage-transaction.md),
+[sales](docs/usage-transaction.md), [the rental income return](docs/usage-tax-return.md),
 [works, documents and messages](docs/usage-works.md),
 [the public site and applications](docs/usage-applications.md),
 [invitations](docs/invitations.md), [spaces and access](docs/usage-spaces.md),
