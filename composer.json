@@ -65,7 +65,7 @@
     "suggest": {
         "omnibridge/doctrine": "The persistence on Doctrine's ORM (base.persistence: doctrine): the bundle reads and writes through it",
         "omnibridge/eloquent": "The persistence on Illuminate's database (base.persistence: eloquent): the bundle reads and writes through it",
-        "omnipack/ledger": "Rent calls, payments and work invoices posted to the company's books; an agency's management and sale fees; the buildings offered in the bank review (from the release with DimensionChoicesInterface); the rental income return, a form of its tax returns (from the release with Tax\\TaxFormInterface)",
+        "omnipack/ledger": "Rent calls, payments and work invoices posted to the company's books; an agency's management and sale fees; the buildings offered in the bank review (3.0); the rental income return, a form of its tax returns (3.0)",
         "omnisense/omnitrade": "Rent paid online (omnitrade/stripe: card and SEPA debit)",
         "dompdf/dompdf": "Rent notices, receipts, co-owners' and owners' statements as PDF",
         "omnipack/drive": "A shared ownership's cloud folder, shared with its co-owners; an owner's folder under management; a sale's folder, shared with its seller and buyer; a tenant's folder; each person's space for files shared on upload",

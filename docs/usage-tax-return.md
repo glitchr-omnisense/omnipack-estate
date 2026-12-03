@@ -12,7 +12,7 @@ administration's online form, box by box, and gives each associate their stateme
 
 ## A form of the ledger's tax returns
 
-The return is one of omnipack/ledger's tax returns ([its documentation](https://github.com/glitchr-studio/omnipack-ledger/blob/main/docs/usage-tax-returns.md)):
+The return is one of omnipack/ledger's tax returns ([its documentation](https://github.com/glitchr-omnisense/omnipack-ledger/blob/main/docs/usage-tax-returns.md)):
 the ledger keeps the concept - `Base\Ledger\Tax\TaxFormInterface`, `TaxForms`, the entity `TaxReturn`
 (`ledger_tax_return`), the pages on the book, the buttons on the deadline - and estate brings the form, its figures
 and its templates. The whole feature needs omnipack/ledger with its tax returns (`Tax\` and the statement's page are

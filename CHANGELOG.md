@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 2.2.0 - 2026-12-03
+
+Doctrine is the site's choice: the bundle requires no Doctrine package and runs on omnibridge/eloquent as on
+omnibridge/doctrine (omnisense/omnibase 7.2, omnibridge/symfony 3.2). Nothing changes in its code.
+
+- `doctrine/orm` and `doctrine/doctrine-bundle` leave `require` (they stay in `require-dev` for the Doctrine half of
+  the suite). A site on Doctrine requires them itself, with `omnibridge/doctrine`; one on Eloquent requires
+  `omnibridge/eloquent` and makes its tables with `omnibridge:schema:create` (`omnibridge:schema:update --force` after
+  an upgrade). `doctrine/collections` (the entities' collections, no ORM) is required; `omnisense/omnibase` `^7.2`, `omnibridge/symfony` `^3.2`; both bridges suggested. The suite's `omnipack/ledger` is `^3.0`, `omnipack/drive` `^2.2`.
+- Tested without Doctrine: `tests/WithoutDoctrineTest` boots the bundle on `Base\Testing\PackageKernel`, Doctrine's namespaces
+  absent, makes the schema with `omnibridge:schema:create` and writes and reads a buyer.
 
 The rental income return of a company at income tax - France's CERFA 2072-S - worked out from the rents received and
 the books, by building, with each associate's statement ([The rental income return](docs/usage-tax-return.md)): a
@@ -28,18 +38,6 @@ form of omnipack/ledger's tax returns, which keep the return (`ledger_tax_return
   building` in the `ledger` domain estate now ships) and its homes in no building (axis `unit`) - with an
   omnipack/ledger offering dimensions (`DimensionChoicesInterface`).
 - `PaymentRepository::receivedBetween()`. `omnipack/admin` `^2.2` (`#[CrudAction]` classes).
-
-## 2.2.0
-
-Doctrine is the site's choice: the bundle requires no Doctrine package and runs on omnibridge/eloquent as on
-omnibridge/doctrine (omnisense/omnibase 7.2, omnibridge/symfony 3.2). Nothing changes in its code.
-
-- `doctrine/orm` and `doctrine/doctrine-bundle` leave `require` (they stay in `require-dev` for the Doctrine half of
-  the suite). A site on Doctrine requires them itself, with `omnibridge/doctrine`; one on Eloquent requires
-  `omnibridge/eloquent` and makes its tables with `omnibridge:schema:create` (`omnibridge:schema:update --force` after
-  an upgrade). `doctrine/collections` (the entities' collections, no ORM) is required; `omnisense/omnibase` `^7.2`, `omnibridge/symfony` `^3.2`; both bridges suggested. The suite's `omnipack/ledger` is `^3.0`, `omnipack/drive` `^2.2`.
-- Tested without Doctrine: `tests/WithoutDoctrineTest` boots the bundle on `Base\Testing\PackageKernel`, Doctrine's namespaces
-  absent, makes the schema with `omnibridge:schema:create` and writes and reads a buyer.
 
 Also released as 2.1.1, from the 2.1.x branch:
 
